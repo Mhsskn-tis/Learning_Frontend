@@ -7,58 +7,60 @@ footer: 'フロントエンド勉強会｜OpenAPIからの自動生成 - Orval�
 style: |
   section {
     font-family: 'Meiryo', 'Noto Sans CJK JP', 'Hiragino Sans', sans-serif;
-    font-size: 22px;
-    padding: 40px 56px 56px;
+    font-size: 26px;
+    line-height: 1.55;
+    padding: 48px 64px 64px;
     color: #1f2937;
     background: #ffffff;
     place-content: start stretch !important;
   }
-  footer { font-size: 11px; color: #9ca3af; left: 56px; bottom: 16px; }
-  section::after { font-size: 12px; color: #9ca3af; }
-  h1 { font-size: 46px; color: #2e1065; }
-  h2 { font-size: 32px; color: #2e1065; margin: 0 0 0.45em; }
-  h3 { font-size: 21px; color: #6d28d9; margin: 0.35em 0 0.15em; }
+  footer { font-size: 13px; color: #9ca3af; left: 64px; bottom: 18px; }
+  section::after { font-size: 14px; color: #9ca3af; }
+  h1 { font-size: 48px; color: #2e1065; }
+  h2 { font-size: 36px; color: #2e1065; margin: 0 0 0.5em; }
+  h3 { font-size: 26px; color: #6d28d9; margin: 0.4em 0 0.15em; }
   strong { color: #6d28d9; }
-  ul, ol { margin: 0.1em 0; padding-left: 1.2em; }
-  li { margin: 0.12em 0; }
-  code { font-family: Consolas, 'Liberation Mono', monospace; font-size: 0.9em; background: transparent; color: #be185d; }
-  pre { font-size: 15px; line-height: 1.35; border-radius: 8px; background: #f1f5f9 !important; border: 1px solid #e2e8f0; margin: 0.3em 0; padding: 10px 14px; }
+  ul, ol { margin: 0.15em 0; padding-left: 1.2em; }
+  li { margin: 0.2em 0; }
+  code { font-family: Consolas, 'Liberation Mono', monospace; font-size: 0.88em; background: transparent; color: #be185d; }
+  pre { font-size: 19px; line-height: 1.45; border-radius: 10px; background: #f1f5f9 !important; border: 1px solid #e2e8f0; margin: 0.35em 0; padding: 14px 18px; }
   pre code { color: #1f2937; }
-  table { font-size: 17px; border-collapse: collapse; width: 100%; display: table; }
+  table { font-size: 21px; border-collapse: collapse; width: 100%; display: table; }
   th { background: #ede9fe; color: #2e1065; text-align: left; }
-  th, td { padding: 4px 10px; border: 1px solid #e5e7eb; }
-  .src { position: absolute; bottom: 34px; left: 56px; right: 100px; font-size: 11px; color: #6b7280; }
-  .tag { position: absolute; top: 44px; right: 56px; font-size: 14px; font-weight: bold; padding: 3px 14px; border-radius: 999px; background: #ede9fe; color: #6d28d9; }
+  th, td { padding: 6px 12px; border: 1px solid #e5e7eb; }
+  .src { position: absolute; bottom: 40px; left: 64px; right: 110px; font-size: 13px; color: #6b7280; }
+  .tag { position: absolute; top: 52px; right: 64px; font-size: 16px; font-weight: bold; padding: 3px 16px; border-radius: 999px; background: #ede9fe; color: #6d28d9; }
   .tag.p { background: #fef3c7; color: #b45309; }
-  .tag.p2 { right: 140px; }
-  .itag { display: inline-block; font-size: 14px; font-weight: bold; padding: 1px 12px; border-radius: 999px; background: #ede9fe; color: #6d28d9; margin-right: 8px; }
+  .tag.p2 { right: 158px; }
+  .itag { display: inline-block; font-size: 16px; font-weight: bold; padding: 1px 12px; border-radius: 999px; background: #ede9fe; color: #6d28d9; margin-right: 8px; vertical-align: middle; }
   .itag.p { background: #fef3c7; color: #b45309; }
-  .cols { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; }
-  .cols.l { grid-template-columns: minmax(0,0.42fr) minmax(0,0.58fr); }
-  .cols.r { grid-template-columns: minmax(0,0.6fr) minmax(0,0.4fr); }
-  .cols.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
-  .card code { word-break: break-all; }
-  .card { background: #f5f3ff; border-radius: 10px; padding: 10px 16px; }
+  .cols { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 28px; }
+  .card { background: #f5f3ff; border-radius: 12px; padding: 14px 22px; margin: 0.3em 0; }
   .card.g { background: #f1f5f9; }
   .card.w { background: #fef3c7; }
   .card.y { background: #fffbeb; }
   .card h3 { margin-top: 0; }
-  .note { font-size: 17px; color: #4b5563; }
-  .flow { display: flex; align-items: stretch; gap: 10px; margin: 6px 0 14px; }
-  .flow .n { flex: 1; border: 2px solid #6d28d9; border-radius: 10px; padding: 8px; text-align: center; background: #faf5ff; font-size: 15px; display: flex; flex-direction: column; justify-content: center; }
-  .flow .n b { color: #6d28d9; font-size: 17px; }
+  .card code { word-break: break-all; }
+  .big { font-size: 30px; }
+  .note { font-size: 20px; color: #4b5563; }
+  .talk { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 24px; font-size: 25px; line-height: 1.8; margin-bottom: 0.5em; }
+  .talk b { display: inline-block; width: 5.5em; }
+  .flow { display: flex; align-items: stretch; gap: 12px; margin: 10px 0 18px; }
+  .flow .n { flex: 1; border: 2px solid #6d28d9; border-radius: 12px; padding: 12px 8px; text-align: center; background: #faf5ff; font-size: 19px; display: flex; flex-direction: column; justify-content: center; line-height: 1.4; }
+  .flow .n b { color: #6d28d9; font-size: 22px; }
   .flow .n.gen { border-color: #047857; background: #ecfdf5; } .flow .n.gen b { color: #047857; }
   .flow .n.ai { border-color: #b45309; background: #fffbeb; } .flow .n.ai b { color: #b45309; }
-  .flow .a { align-self: center; color: #a78bfa; font-size: 26px; }
-  section.small { font-size: 19px; }
-  section.small table { font-size: 15px; }
-  section.small pre { font-size: 13.5px; }
+  .flow .a { align-self: center; color: #a78bfa; font-size: 30px; }
+  section.appx { font-size: 22px; }
+  section.appx table { font-size: 18px; }
+  section.appx pre { font-size: 16px; }
   section.lead { background: #2e1065; color: #ede9fe; place-content: safe center center !important; }
-  section.lead h1 { color: #fff; font-size: 52px; margin-bottom: 0.1em; }
+  section.lead h1 { color: #fff; font-size: 56px; margin-bottom: 0.1em; }
   section.lead h2 { color: #fff; }
   section.lead footer, section.lead::after { display: none; }
   section.chapter { background: #f5f3ff; place-content: safe center center !important; }
-  section.chapter h1 { font-size: 44px; color: #2e1065; line-height: 1.3; margin: 0; }
+  section.chapter h1 { font-size: 50px; color: #2e1065; line-height: 1.3; margin: 0; }
+  section.chapter p { font-size: 26px; color: #4b5563; }
   section.chapter footer { display: none; }
 ---
 
@@ -70,40 +72,32 @@ style: |
 
 社内フロントエンド勉強会
 対象：入社2年目以上（フロントエンド開発経験は少なめでOK）
-<span style="font-size:18px">情報は2026年12月時点（Orval v8.51.0 で動作確認）</span>
+<span style="font-size:20px">情報は2026年12月時点（Orval v8.51.0 で動作確認）</span>
 
-<!-- 所要時間の目安：本編約30分。Part1 約7分、Part2 約12分、Part3 約10分。Appendix は時間があれば紹介し、なければ配布資料として案内する。 -->
+<!-- 本編は約30分。1枚あたり30〜50秒のテンポで進める。Appendix は配布資料として案内する。 -->
 
 ---
 
-## 今日のゴールとアジェンダ
+## 今日のゴール
 
-<div class="cols">
-<div class="card">
-
-### 今日のゴール
 - **OpenAPI** が「フロントとバックの約束事を、機械が読める形で書いたもの」だと説明できる
 - **Orval** で OpenAPI から型・通信関数・hooks・モックを生成する流れがわかる
 - **AI にコードを書かせる開発** の中で、Orval をどこに置くと効くかを考えられる
 
-</div>
-<div class="card g">
+---
 
-### アジェンダ（目安）
-1. OpenAPI とは（7分）
-2. Orval とは（12分）
-3. AI でコードを実装する時代に、Orval をどこに組み込むか（10分）
-4. （Appendix）類似ツールの紹介
+## アジェンダとスライドの見方
 
-</div>
-</div>
+1. OpenAPI とは（約7分）
+2. Orval とは（約12分）
+3. AI でコードを実装する時代に、Orval をどこに組み込むか（約10分）
+4. Appendix：よく使う設定・類似ツールの紹介（配布資料）
 
-### スライド内の表記
+### スライド右上のラベル
 <span class="itag">公式</span> 公式ドキュメント・仕様書・公式リポジトリに書かれていること
 <span class="itag p">提案</span> 公式情報をもとに、本資料が「こう使うとよい」と提案していること
-<span class="note">各スライド下部に出典 URL を記載しています</span>
 
-<!-- 冒頭1分。表記ルール（公式／提案）を説明しておく。 -->
+<span class="note">各スライド下部に出典 URL を記載しています</span>
 
 ---
 
@@ -112,11 +106,27 @@ style: |
 # Part 1
 # OpenAPI とは
 
+API の仕様を「機械が読める形」で書く標準
+
 ---
 
-## まず「困りごと」から
+## よくある会話
 
-フロントエンドは API を呼んで画面を作ります。よくある書き方：
+<div class="talk">
+
+<b>バック：</b>「`/todos/{id}` の API できました！」
+<b>フロント：</b>「レスポンスの型はどうなってますか？」
+<b>バック：</b>「前に Slack に貼ったやつを見てください」
+<b>フロント：</b>（3か月前の投稿…項目名が変わってる…）
+
+</div>
+
+- 仕様が **人の頭の中や Slack** にしかないと、認識のズレは必ず起きる
+- ズレに気づくのは、たいてい **画面を動かしてから**
+
+---
+
+## 手書きの型は「願望」でしかない
 
 ```ts
 // 手書きの型と fetch
@@ -128,22 +138,18 @@ const todo: Todo = await res.json(); // 型は「そうであってほしい」�
 
 - バックエンドの項目名・型が変わっても **フロントのコンパイルは通ってしまう**
 - 実行して初めて `undefined` に気づく
-- API ドキュメント（Wiki・Excel 等）と実装が **だんだんズレる**
 
 <div class="card">
 
-「フロントとバックの約束事」を、人ではなく **機械が読める形** で1か所にまとめたい　→　それが **OpenAPI**
+約束事を、人ではなく **機械が読める形** で1か所にまとめたい　→　それが **OpenAPI**
 
 </div>
-
-<!-- 1分半。手書きの型が願望でしかないことを強調。 -->
 
 ---
 
 ## OpenAPI とは
 <span class="tag">公式</span>
 
-### 定義
 - **HTTP API を記述するための標準仕様**（OpenAPI Specification / OAS）
 - 仕様に沿って書いたファイルを **OpenAPI Description（OAD）** と呼ぶ
 - YAML / JSON のテキストなので、人も読めるし **ツールも読める**
@@ -155,16 +161,12 @@ const todo: Todo = await res.json(); // 型は「そうであってほしい」�
 
 <div class="src">出典: https://learn.openapis.org/ ／ https://www.openapis.org/faq</div>
 
-<!-- 1分。歴史は軽く流してよい。 -->
-
 ---
-
-<!-- _class: small -->
 
 ## 最小の OpenAPI を読んでみる
 <span class="tag">公式</span>
 
-<div class="cols l">
+<div class="cols">
 <div>
 
 ```yaml
@@ -187,6 +189,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Todo'
+```
+
+</div>
+<div>
+
+```yaml
 components:
   schemas:
     Todo:
@@ -198,39 +206,22 @@ components:
         done:  { type: boolean }
 ```
 
-</div>
-<div>
-
-| フィールド | 役割 |
-|---|---|
-| `openapi` | 使っている仕様のバージョン |
-| `info` | API のタイトル・バージョンなどのメタ情報 |
-| `servers` | API の接続先 URL |
-| `paths` | URL と HTTP メソッドごとの操作の定義 |
-| `operationId` | 操作の名前（**Orval が生成する関数名の元**） |
-| `tags`（操作内） | 操作のグループ分け（**Orval のファイル分割単位**）。トップレベルの `tags` はタグの説明 |
-| `components` | 再利用するスキーマ・パラメータ等 |
-| `$ref` | 別の場所の定義を参照 |
-| `security` / `webhooks` | 認証方式の適用 / API 側から呼び出すコールバック（3.1〜） |
+- `paths`：URL × HTTP メソッド
+- `operationId`：**生成される関数名の元**
+- `tags`：**生成ファイルの分割単位**
+- `$ref`：別の場所の定義を参照
 
 </div>
 </div>
 
 <div class="src">出典: https://spec.openapis.org/oas/latest.html</div>
 
-<!-- 2分。operationId と tags が Orval の生成に効くことだけ押さえる。右の表は詳細なので流してよい。 -->
-
 ---
 
-<!-- _class: small -->
-
-## OpenAPI で何ができる？ と バージョンの流れ
+## OpenAPI があると何ができる？
 <span class="tag">公式</span>
 
-<div class="cols">
-<div>
-
-### 1つの定義から作れるもの
+1つの定義から、いろいろなものを作れる
 
 | 用途 | 内容 |
 |---|---|
@@ -241,27 +232,24 @@ components:
 | データ検証 | 実際のリクエスト / レスポンスが定義どおりか確認 |
 | セキュリティ分析 | 設計段階で脆弱性の可能性を見つける |
 
-</div>
-<div>
+<div class="src">出典: https://learn.openapis.org/</div>
 
-### バージョン
+---
+
+## バージョンの流れ
+<span class="tag">公式</span>
 
 | 版 | 時期 | ポイント |
 |---|---|---|
 | Swagger 2.0 | 〜2015 | OpenAPI の前身（Orval も読み込める） |
 | OpenAPI 3.0 | 2017 | 構造を大きく整理（`components` など） |
 | OpenAPI 3.1 | 2021 | JSON Schema 2020-12 と整合 |
-| **OpenAPI 3.2** | **2025年9月** | 階層タグ・ストリーミング等を追加。**3.1 から破壊的変更なし**（2026年9月にパッチ版 3.2.1） |
+| **OpenAPI 3.2** | **2025年9月** | 階層タグ・ストリーミング等を追加（2026年9月にパッチ版 3.2.1） |
 
-- 3.1 → 3.2 はバージョン番号を書き換えるだけで既存の定義がそのまま有効
+- 3.1 → 3.2 は **破壊的変更なし**。バージョン番号を書き換えるだけで既存の定義が有効
 - ツール側の対応は個別に確認。Orval 公式の記載は「OpenAPI v3 / Swagger v2」
 
-</div>
-</div>
-
-<div class="src">出典: https://learn.openapis.org/ ／ https://spec.openapis.org/oas/ ／ https://github.com/OAI/OpenAPI-Specification/releases/tag/3.2.0 ／ https://learn.openapis.org/upgrading/v3.1-to-v3.2</div>
-
-<!-- 1分。コード生成が今日の主役であることと、3.2 は互換性ありだけ伝える。 -->
+<div class="src">出典: https://spec.openapis.org/oas/ ／ https://github.com/OAI/OpenAPI-Specification/releases/tag/3.2.0 ／ https://learn.openapis.org/upgrading/v3.1-to-v3.2</div>
 
 ---
 
@@ -284,15 +272,10 @@ components:
 </div>
 
 - OpenAPI 公式のベストプラクティスは **Design-first を強く推奨**
-  - OpenAPI で表現しきれない API を後から作ってしまうのを防げる
-- どちらの方式でも **情報を1か所にする**（重複させると片方だけ更新されてズレる）
+- どちらでも **情報を1か所にする**（重複させると片方だけ更新されてズレる）
 - OpenAPI の定義は **ソースコードと同じくバージョン管理し、CI に組み込む**
 
-<span class="itag p">提案</span> Code-first のチームでも Orval は使える：バックエンドのコードから出力した OpenAPI を取り込んで生成する
-
 <div class="src">出典: https://learn.openapis.org/best-practices.html</div>
-
-<!-- 1分半。Design-first と単一の情報源。 -->
 
 ---
 
@@ -300,6 +283,8 @@ components:
 
 # Part 2
 # Orval とは
+
+OpenAPI から TypeScript のコードを自動生成するツール
 
 ---
 
@@ -317,92 +302,107 @@ OpenAPI v3 / Swagger v2（YAML・JSON）から **型安全な TypeScript クラ�
 2. **型付きの HTTP リクエスト関数** を生成
 3. **MSW のモック** を生成し、バックエンドなしでテスト
 
-### 通信部分の既定値に注意
-- React Query などのクエリ系クライアントの通信は **Fetch API が既定**（`httpClient: 'fetch'`）。axios にも変えられる
-- `client` を省略した場合の既定は `axios-functions`（**axios を使う関数**）→ `client` は **明示するのがおすすめ**
-- GitHub：`orval-labs/orval`　Playground（ブラウザで試せる）：https://orval.dev/playground
+<span class="note">ブラウザで試せる Playground：https://orval.dev/playground</span>
 
-<div class="src">出典: https://orval.dev/docs ／ https://orval.dev/docs/reference/configuration/output ／ https://github.com/orval-labs/orval</div>
-
-<!-- 1分半。client 省略時は axios になる点に注意を促す。 -->
+<div class="src">出典: https://orval.dev/docs ／ https://github.com/orval-labs/orval</div>
 
 ---
 
-<!-- _class: small -->
-
-## この先に出てくる用語ミニ辞典
+## この先に出てくる用語
 
 | 用語 | ひとことで |
 |---|---|
-| **hooks** | React のコンポーネントから状態やデータ取得を使うための関数（`useXxx` という名前） |
-| **TanStack Query（旧称 React Query）** | サーバーからのデータ取得とキャッシュを管理するライブラリ。Vue / Svelte 版もある |
+| **hooks** | React のコンポーネントからデータ取得などを使うための関数（`useXxx`） |
+| **TanStack Query** | サーバーのデータ取得とキャッシュを管理するライブラリ（旧称 React Query） |
 | **queryKey** | TanStack Query がキャッシュを見分けるためのキー |
-| **MSW（Mock Service Worker）** | ブラウザやテストで API リクエストを横取りして、偽のレスポンスを返すライブラリ |
-| **Faker** | それらしいダミーデータ（名前・数値など）を作るライブラリ |
+| **MSW** | API リクエストを横取りして、偽のレスポンスを返すライブラリ |
+| **Faker** | それらしいダミーデータを作るライブラリ |
 | **Zod** | 実行時に値の形（型）をチェックするライブラリ |
-| **mutator** | Orval が生成した通信処理を、自作の関数に差し替える仕組み（認証ヘッダー付与など） |
-| **ESM** | JavaScript の標準モジュール形式（`import` / `export`） |
-| **`tsc --noEmit`** | TypeScript の型チェックだけを実行するコマンド |
-| **MCP（Model Context Protocol）** | AI エージェントが外部のツールや API を呼ぶための共通の仕組み（Part 3 で解説） |
-
-<!-- 1分。必要なところだけ読み上げ、あとは参照用。 -->
+| **MCP** | AI エージェントが外部のツールや API を呼ぶための共通の仕組み |
 
 ---
 
-<!-- _class: small -->
-
-## Orval が作るものと、対応クライアント
+## Orval が作るもの
 <span class="tag">公式</span>
 
 <div class="flow">
   <div class="n"><b>openapi.yaml</b>約束事（仕様）</div>
   <div class="a">➜</div>
-  <div class="n"><b>npx orval</b>orval.config.ts を読んで生成</div>
+  <div class="n"><b>npx orval</b>orval.config.ts<br>を読んで生成</div>
   <div class="a">➜</div>
-  <div class="n gen"><b>生成物</b>型・通信関数・hooks<br>MSW モック・Faker データ・Zod スキーマ</div>
+  <div class="n gen"><b>生成物</b>型・通信関数・hooks<br>MSW モック・ダミーデータ<br>Zod スキーマ など</div>
 </div>
 
-`output.client` で生成するコードの種類を、`httpClient`（`fetch` / `axios` / `angular`）で通信の実装を選ぶ
+- 1つの定義から、画面実装に必要な部品が **まとめて** 出てくる
+- 仕様が変わったら **再生成するだけ**
+- 型が変われば **コンパイルエラーで気づける**
 
-| 分類 | client に指定できる値 |
-|---|---|
-| **データ取得（hooks）** | `react-query` `vue-query` `svelte-query` `solid-query` `angular-query` `swr` `pinia-colada` |
-| **HTTP クライアント** | `fetch` `axios` `axios-functions`（client 省略時の既定） `angular` |
-| **フレームワーク** | `solid-start` `hono`（サーバー側） |
-| **スキーマ / バリデーション** | `zod` `valibot` `effect`（Effect Schema） |
-| **AI 連携** | `mcp`（MCP サーバーを生成。Part 3 で紹介） |
-
-例：`client: 'react-query'` ＋ `httpClient: 'fetch'` ＝ Fetch API で動く React Query の hooks
-
-<div class="src">出典: https://orval.dev/docs/guides/basics ／ https://orval.dev/docs/reference/configuration/output</div>
-
-<!-- 1分。 -->
+<div class="src">出典: https://orval.dev/docs</div>
 
 ---
 
-<!-- _class: small -->
-
-## 導入と設定ファイル
+## 対応クライアント
 <span class="tag">公式</span>
 
-<div class="cols l">
-<div>
+`client` で生成するコードの種類を選ぶ
 
-### ① インストール（開発依存）
-`npm install orval -D`
+| 分類 | `client` に指定できる値 |
+|---|---|
+| **データ取得（hooks）** | `react-query` `vue-query` `svelte-query` `solid-query` `angular-query` `swr` `pinia-colada` |
+| **HTTP クライアント** | `fetch` `axios` `axios-functions` `angular` |
+| **フレームワーク** | `solid-start` `hono`（サーバー側） |
+| **スキーマ** | `zod` `valibot` `effect` |
+| **AI 連携** | `mcp`（MCP サーバーを生成。Part 3 で紹介） |
 
-### ② `orval.config.ts` を作る（右）
+<div class="src">出典: https://orval.dev/docs/guides/basics ／ https://orval.dev/docs/reference/configuration/output</div>
 
-### ③ 実行
-`npx orval`　設定ファイルを自動で探して生成
-`npx orval --watch`　仕様の変更を監視して再生成
+---
 
-### 注意
-- v8 は **Node.js 22.18 以上** が必要（古い Node なら公式 Docker イメージも可）
-- 設定なしでも `orval --input ./petstore.yaml --output ./src/petstore.ts` で動くが、この場合は **axios を使うコード** が出る（axios のインストールが必要）
+## 注意：`client` は明示する
+<span class="tag">公式</span>
+
+| 設定 | 既定値 | 意味 |
+|---|---|---|
+| `httpClient` | **`fetch`** | React Query などが使う通信の実装（axios にも変えられる） |
+| `client` | **`axios-functions`** | 生成するコードの種類。省略すると **axios を使う関数** が出る |
+
+- 例：`client: 'react-query'` ＋ `httpClient: 'fetch'`（既定）＝ Fetch API で動く React Query の hooks
+- `client` を書き忘れると、axios のインストールが必要なコードになる
+
+<div class="card w">
+
+→ **`client` は必ず明示する** のがおすすめ
 
 </div>
-<div>
+
+<div class="src">出典: https://orval.dev/docs/reference/configuration/output ／ https://orval.dev/docs/versions/v8</div>
+
+---
+
+## 導入は3ステップ
+<span class="tag">公式</span>
+
+**① インストール**（開発用の依存として）
+```bash
+npm install orval -D
+```
+
+**② 設定ファイル `orval.config.ts` をプロジェクト直下に作る**（次のスライド）
+
+**③ 実行**
+```bash
+npx orval            # 設定ファイルを自動で探して生成
+npx orval --watch    # 仕様の変更を監視して再生成
+```
+
+- v8 は **Node.js 22.18 以上** が必要（古い Node なら公式 Docker イメージも可）
+
+<div class="src">出典: https://orval.dev/docs/installation ／ https://orval.dev/docs/quick-start</div>
+
+---
+
+## 設定ファイルの例
+<span class="tag">公式</span>
 
 ```ts
 // orval.config.ts
@@ -410,55 +410,47 @@ import { defineConfig } from 'orval';
 
 export default defineConfig({
   todo: {
-    input: { target: './openapi.yaml' },  // 読み込む仕様
+    input: { target: './openapi.yaml' },       // 読み込む仕様
     output: {
-      mode: 'tags-split',      // タグごとに分割
-      target: './src/api/generated',
-      schemas: './src/api/generated/model',
-      client: 'react-query',   // hooks を生成
-      mock: true,              // MSW モックも生成
+      mode: 'tags-split',                      // タグごとに分割
+      target: './src/api/generated',           // 生成先
+      schemas: './src/api/generated/model',    // 型の生成先
+      client: 'react-query',                   // hooks を生成
+      mock: true,                              // MSW モックも生成
     },
   },
 });
 ```
 
-- `mode`：`single`（1ファイル・既定）／`split`／`tags`／`tags-split` ほか、1操作1ファイルの `tags-operations` 系もある
+`mode`：`single`（1ファイル・既定）／`split`／`tags`／`tags-split` など
 
-</div>
-</div>
-
-<div class="src">出典: https://orval.dev/docs/installation ／ https://orval.dev/docs/quick-start ／ https://orval.dev/docs/guides/react-query ／ https://orval.dev/docs/reference/configuration/output</div>
-
-<!-- 1分半。 -->
+<div class="src">出典: https://orval.dev/docs/guides/react-query ／ https://orval.dev/docs/reference/configuration/output</div>
 
 ---
 
-<!-- _class: small -->
-
-## 実行すると…（実際の生成結果）
-
-<div class="cols r">
-<div>
+## 実行すると…（実際の出力）
 
 ```text
 $ npx orval
 🍻 orval v8.51.0 - A swagger client generator for typescript
-todo - 🎉 Todo API - Your OpenAPI spec has been converted
-       into ready to use orval!
+todo - 🎉 Todo API - Your OpenAPI spec has been converted into ready to use orval!
 
 src/api/generated/
 ├── index.ts
 ├── model/
 │   ├── index.ts
-│   └── todo.ts          ← 型
-└── todos/               ← OpenAPI の tag 単位
-    ├── todos.ts         ← 通信関数 + hooks
-    ├── todos.msw.ts     ← MSW ハンドラー
-    └── todos.faker.ts   ← ダミーデータ生成
+│   └── todo.ts           ← 型
+└── todos/                ← OpenAPI の tag 単位
+    ├── todos.ts          ← 通信関数 + hooks
+    ├── todos.msw.ts      ← MSW ハンドラー
+    └── todos.faker.ts    ← ダミーデータ生成
 ```
 
-</div>
-<div>
+<span class="note">前のスライドの設定と Todo API の定義で、本資料作成時に実際に生成した結果</span>
+
+---
+
+## 生成コード ① 型
 
 ```ts
 /**
@@ -475,18 +467,13 @@ export interface Todo {
 }
 ```
 
-</div>
-</div>
-
-- 前のスライドの設定と Todo API の定義で、本資料作成時に実際に生成した結果
 - OpenAPI で `required` に書いた項目は必須、それ以外は `?`（任意）になる
-- 先頭に **「Do not edit manually.」** → 生成物は **手で直さない**。直したいときは **OpenAPI か設定を直して再生成** する
-
-<!-- 1分。生成物は手で直さない。 -->
+- 先頭に **「Do not edit manually.」** → 生成物は **手で直さない**
+  直したいときは **OpenAPI か設定を直して再生成**
 
 ---
 
-## 生成コード：通信関数と hooks（抜粋）
+## 生成コード ② 通信関数と hooks（抜粋）
 
 ```ts
 export const getTodo = async (todoId: number, options?: RequestInit)
@@ -502,20 +489,13 @@ export function useGetTodo(todoId: number, options?: { /* query / fetch の設�
 }
 ```
 
-- `operationId: getTodo` → 通信関数 `getTodo`、hook `useGetTodo` が生成される
-- TanStack Query の **queryKey も自動生成**（キャッシュのキー管理を手書きしなくてよい）
-- 引数 `todoId` は OpenAPI で `integer` → `number` **型が強制される**
-
-<!-- 1分。 -->
+- `operationId: getTodo` → 関数 `getTodo`、hook `useGetTodo`
+- TanStack Query の **queryKey も自動生成**
+- `todoId` は OpenAPI で `integer` → `number` **型が強制される**
 
 ---
 
-<!-- _class: small -->
-
 ## コンポーネントから使う
-
-<div class="cols r">
-<div>
 
 ```tsx
 import { useGetTodo } from '@/api/generated/todos/todos';
@@ -524,52 +504,47 @@ export function TodoDetail({ id }: { id: number }) {
   const { data, isLoading, error } = useGetTodo(id);
 
   if (isLoading) return <p>読み込み中…</p>;
-  if (error) return <p>通信エラー</p>;  // ※右の注意を参照
-
-  // 既定の戻り値は { data, status, headers }
+  if (error) return <p>通信エラー</p>;
   if (data?.status !== 200) return <p>取得できませんでした</p>;
-  return <p>{data.data.title}</p>;  // title は string 型
+  return <p>{data.data.title}</p>;   // title は string 型
 }
 ```
 
-</div>
-<div class="card w">
-
-### ⚠ エラーの扱いに注意
-- 既定の fetch クライアントは **4xx/5xx でも例外にならず**、`status` 付きで値を返す → `error` に入るのは通信失敗などだけ
-- エラーとして受けたいなら `override.fetch.forceSuccessResponse: true`
-- `override.fetch.includeHttpResponseReturnType: false` で `data.data` → `data` にできる
-
-</div>
-</div>
-
 - 自分で書くのは **画面のロジックだけ**。URL・型・キャッシュキーは書かない
-- `QueryClientProvider` の設定は通常の TanStack Query と同じ。`@/` は tsconfig の paths 設定が前提
-- 生成される URL は `/todos/1` のような相対パス。実 API に向けるには `output.baseUrl` か開発サーバーのプロキシを設定する
+- `QueryClientProvider` の設定は通常の TanStack Query と同じ
+- `@/` は tsconfig の paths 設定が前提
 
-<div class="src">出典: https://orval.dev/docs/guides/fetch-client ／ https://orval.dev/docs/reference/configuration/output</div>
-
-<!-- 2分。エラーの扱い（4xx/5xx が error に入らない）は必ず伝える。 -->
+<!-- このコードは Orval v8.51.0 の生成物に対して型チェック済み -->
 
 ---
 
-<!-- _class: small -->
-
-## MSW モックでバックエンドなしに開発・テスト
+## ⚠ エラーの扱いに注意
 <span class="tag">公式</span>
 
-`mock: true` で **MSW のハンドラー** と **Faker のダミーデータ** が生成される
+<div class="card w big">
 
-<div class="cols">
-<div>
+既定の fetch クライアントは **404 や 500 でも例外にならない**
 
-### ブラウザで動かす
+</div>
+
+- 戻り値は `{ data, status, headers }`。HTTP エラーも **`status` 付きで普通に返る**
+- `error` に入るのは、通信失敗などだけ → **`status` で分岐する**（前のスライドのコード）
+- エラーを例外として扱いたい：`override.fetch.forceSuccessResponse: true`
+- `data.data` を `data` にしたい：`override.fetch.includeHttpResponseReturnType: false`
+
+<div class="src">出典: https://orval.dev/docs/guides/fetch-client ／ https://orval.dev/docs/reference/configuration/output</div>
+
+---
+
+## MSW モック ① ブラウザで動かす
+<span class="tag">公式</span>
+
+`mock: true` で **MSW のハンドラー** と **ダミーデータ** が生成される
 
 ```ts
 // src/mocks/browser.ts
 import { setupWorker } from 'msw/browser';
-import { getTodosMock }
-  from '@/api/generated/todos/todos.msw';
+import { getTodosMock } from '@/api/generated/todos/todos.msw';
 
 export const worker = setupWorker(...getTodosMock());
 
@@ -577,109 +552,81 @@ export const worker = setupWorker(...getTodosMock());
 await worker.start();
 ```
 
-事前に `npx msw init public/` で Service Worker のスクリプトを配置する
+- 事前に `npx msw init public/` で Service Worker のスクリプトを置く
+- バックエンドが未完成でも **画面を作り始められる**
 
-</div>
-<div>
+<div class="src">出典: https://orval.dev/docs/guides/msw ／ https://mswjs.io/</div>
 
-### テストで使う（Node）
+---
+
+## MSW モック ② テストで使う
+<span class="tag">公式</span>
 
 ```ts
 // src/mocks/server.ts
 import { setupServer } from 'msw/node';
 import { getTodosMock, getGetTodoMockHandler }
   from '@/api/generated/todos/todos.msw';
+
 export const server = setupServer(...getTodosMock());
 
-// テストの中：レスポンスを差し替える
-server.use(getGetTodoMockHandler(
-  { id: 1, title: '牛乳を買う', done: false },
-));
+// テストの中：このテストだけレスポンスを差し替える
+server.use(
+  getGetTodoMockHandler({ id: 1, title: '牛乳を買う', done: false }),
+);
 ```
 
-</div>
-</div>
+- `beforeAll` で `server.listen()`、`afterEach` で `server.resetHandlers()`、`afterAll` で `server.close()`
+- モックも OpenAPI から生成されるので **仕様とズレにくい**
 
-- API が完成していなくても **画面を作り始められる**。モックも OpenAPI から生成されるので仕様とズレにくい
-- テストでは `beforeAll` で `server.listen()`、`afterEach` で `server.resetHandlers()`、`afterAll` で `server.close()` を呼ぶ
-
-<div class="src">出典: https://orval.dev/docs/guides/msw ／ https://mswjs.io/</div>
-
-<!-- 1分半。 -->
+<div class="src">出典: https://orval.dev/docs/guides/msw</div>
 
 ---
 
-<!-- _class: small -->
+## Orval を使う前と後
+<span class="tag p">提案</span>
 
-## よく使う設定・オプション
-<span class="tag">公式</span>
-
-| やりたいこと | 設定 |
-|---|---|
-| **axios を使いたい** | `output.httpClient: 'axios'` |
-| **認証ヘッダー等を共通で付けたい** | `output.override.mutator`（自作の通信関数を差し込む） |
-| **実 API の URL を付けたい** | `output.baseUrl: 'https://api.example.com'` |
-| **一部のタグだけ生成したい** | `input.filters: { tags: ['todos'] }` |
-| **生成後にフォーマットしたい** | `output.formatter: 'prettier'`（または `hooks.afterAllFilesWrite`） |
-| **古い生成物を消してから生成** | `orval --clean` |
-| **React Query v5 向けに確実に生成** | `output.override.query.version: 5`（未指定ならインストール済みの版を検出） |
-| **エラーレスポンスを例外にしたい** | `output.override.fetch.forceSuccessResponse: true` |
-| **レスポンスを実行時にも検証したい** | `schemas: { type: 'zod' }` ＋ `override.fetch.runtimeValidation: true`（既定は検証しない） |
-
-<div class="src">出典: https://orval.dev/docs/reference/configuration ／ https://orval.dev/docs/reference/configuration/output ／ https://orval.dev/docs/guides/custom-client ／ https://orval.dev/docs/reference/cli</div>
-
-<!-- 1分。表は参照用。 -->
+| 観点 | 手書き | Orval 導入後 |
+|---|---|---|
+| API の追加 | 型＋通信関数＋hooks を毎回手書き | 仕様を更新して `npx orval` |
+| 仕様変更への追従 | 手で型を直す（漏れやすい） | 再生成で追従。ズレは **型エラーで検出** |
+| 型の正しさ | 書き手次第 | 仕様から生成（実行時の検証は設定で任意） |
+| 書き方の統一 | 人によってバラつく | 生成物は毎回同じ形 |
+| モック | 別途手書き | MSW ハンドラー・ダミーデータも生成 |
 
 ---
 
-<!-- _class: small -->
+## 業務ロジックは「ラッパー」に書く
+<span class="tag p">提案</span>
 
-## ハマりどころ・Tips
+```ts
+// src/hooks/useTodoTitle.ts（手書き）
+import { useGetTodo } from '@/api/generated/todos/todos';   // 生成物は触らない
 
-<div class="cols">
-<div class="card g">
+export const useTodoTitle = (id: number) => {
+  const query = useGetTodo(id);
+  const title = query.data?.status === 200 ? query.data.data.title : undefined;
+  return { ...query, title };
+};
+```
 
-### 生成物を手で編集しない
-再生成で消える。修正は OpenAPI か設定で
+- 生成物（`src/api/generated/`）は **再生成で上書きされる** → 手で編集しない
+- 加工・絞り込みなどの業務ロジックは、**別ファイルのラッパー** に書く
 
-</div>
-<div class="card g">
+<!-- このコードは Orval v8.51.0 の生成物に対して型チェック済み -->
 
-### `client` を明示する
-省略すると axios を使うコード（`axios-functions`）になる
+---
 
-</div>
-<div class="card g">
+## ハマりどころ
 
-### `operationId` と `tags` を付ける
-関数名・hook 名と、`tags-split` のファイル分割単位になる
-
-</div>
-<div class="card g">
-
-### TanStack Query を先にインストール
-未インストールだと v4 向けで生成され警告が出た（実測）。`override.query.version: 5` でも指定できる
-
-</div>
-<div class="card g">
-
-### v8 の変更点
-ESM 化・Node.js 22.18 以上・既定の **httpClient** が axios → fetch
-
-</div>
-<div class="card g">
-
-### Orval のバージョンを固定
-依存の版によって出力が変わることがある。lockfile をコミットする
-
-</div>
-</div>
-
-<span class="note">生成物をコミットするか（.gitignore するか）はチームで決める</span>
+- **`client` を明示する**：省略すると axios を使うコードになる
+- **`operationId` と `tags` を付ける**：関数名・hook 名とファイル分割の単位になる
+- **TanStack Query を先にインストール**：未インストールだと v4 向けで生成され、警告が出た（実測）。`override.query.version: 5` でも指定できる
+- **v8 の変更点**：ESM 化・Node.js 22.18 以上・既定の **httpClient** が axios → fetch
+- **Orval のバージョンを固定**：依存の版で出力が変わることがある。lockfile をコミット
+- 生成物をコミットするか（.gitignore するか）は **チームで決める**
 
 <div class="src">出典: https://orval.dev/docs/versions/v8 ／ https://orval.dev/docs/reference/configuration/output ／ 本資料作成時の実行ログ</div>
-
-<!-- 1分。 -->
 
 ---
 
@@ -691,30 +638,55 @@ ESM 化・Node.js 22.18 以上・既定の **httpClient** が axios → fetch
 
 ---
 
-<!-- _class: small -->
-
 ## AI が書けるなら、生成ツールは要らない？
 <span class="tag p">提案</span>
 
-- AI に「この API を呼ぶ hooks を書いて」と頼めば、それらしいコードは書いてくれる。ただし…
-  - 仕様を **推測で補って** 書くことがある（項目名・null 許容・エラー形式など）
-  - 頼むたびに **書き方が少しずつ違う** → レビューの負担が増える
-  - API が変わったとき、**どこを直すべきか** 人も AI も見落としやすい
+AI に「この API を呼ぶ hooks を書いて」と頼めば、それらしいコードは書いてくれる。
+ただし…
+
+- 仕様を **推測で補って** 書くことがある（項目名・null 許容・エラー形式など）
+- 頼むたびに **書き方が少しずつ違う** → レビューの負担が増える
+- API が変わったとき、**どこを直すべきか** 人も AI も見落としやすい
+
+---
+
+## 役割分担：Orval と AI
+<span class="tag p">提案</span>
 
 | | Orval（コード生成ツール） | AI（コーディングエージェント） |
 |---|---|---|
-| **性質** | 仕様・設定・Orval と依存の版が同じなら **同じ出力** | 同じ指示でも出力が揺れる |
+| **性質** | 仕様・設定・版が同じなら **同じ出力** | 同じ指示でも出力が揺れる |
 | **得意** | 型・通信関数・hooks・モック | 画面・状態管理・UX・テスト |
-| **正しさの根拠** | **型** が OpenAPI と一致（実行時の検証は別途設定） | レビュー・テストで確認 |
+| **正しさの根拠** | **型** が OpenAPI と一致 | レビュー・テストで確認 |
 | **仕様変更時** | 再生成すれば追従 | 指示し直し・修正が必要 |
 
 <div class="card">
 
-**決まった形のコードは Orval、判断が要るコードは AI**。AI は生成された型・hooks を **使う側** に回すと、使い方を間違えたら型エラーで止まる
+**決まった形のコードは Orval、判断が要るコードは AI**
+AI は生成された型・hooks を **使う側** に回すと、間違えたら型エラーで止まる
 
 </div>
 
-<!-- 1分半。 -->
+---
+
+## AI への頼み方が変わる
+<span class="tag p">提案</span>
+
+<div class="card g">
+
+### ✕ 曖昧な頼み方
+「Todo の詳細を API から取ってきて表示するコンポーネントを作って」
+→ AI が URL や型を **推測** して書く
+
+</div>
+
+<div class="card">
+
+### ○ 生成物を指定した頼み方
+「`src/api/generated/todos/todos.ts` の `useGetTodo` を使って Todo の詳細を表示して。`status` が 200 以外ならエラー表示。テストは `todos.msw.ts` のハンドラーを使って」
+→ AI は **既にある型・hooks・モックの上** に書く
+
+</div>
 
 ---
 
@@ -733,34 +705,26 @@ ESM 化・Node.js 22.18 以上・既定の **httpClient** が axios → fetch
   <div class="n"><b>⑤ CI</b>再生成漏れ・<br>型チェック</div>
 </div>
 
-| | ポイント | 内容 |
-|---|---|---|
-| 1 | **仕様を単一の情報源にする** | OpenAPI を正とし、変更は仕様から |
-| 2 | **AI へのルールを書く** | AGENTS.md / CLAUDE.md などに明記 |
-| 3 | **AI に Orval の知識を渡す** | 公式 Agent Skill・llms.txt |
-| 4 | **MSW で確認ループを回す** | AI が自分で動かして確かめる |
-| 5 | **CI でガードする** | `orval --outdated`・型チェック |
-
-<!-- 1分。ここから5つのポイントを順に説明。 -->
+1. **仕様を単一の情報源にする**
+2. **AI へのルールを書く**
+3. **AI に Orval の知識を渡す**
+4. **MSW で確認ループを回す**
+5. **CI でガードする**
 
 ---
 
 ## ① 仕様を単一の情報源にする
 
-<span class="itag">公式</span> **OpenAPI のベストプラクティス**
-- Design-first を強く推奨。情報は1か所に（重複させるとズレる）
-- OpenAPI の定義は第一級のソースとしてバージョン管理し、CI に組み込む
+<span class="itag">公式</span> OpenAPI のベストプラクティス：情報は1か所に。定義はバージョン管理し、CI に組み込む
 
-<span class="itag p">提案</span> **AI 時代の運用**
-- 同じ考え方を Orval の生成物にも当てはめる：フロントの「API の型を直して」は **生成物ではなく OpenAPI へ**
-- **仕様の持ち主はたいていバックエンド**。仕様の変更はバックエンドと合意してから
-  - フロントの AI に頼むのは「仕様変更 PR の **下書き**」まで（例：「`Todo` に `dueDate`（任意）を追加する案を書いて」）。確定は人
-- Code-first のチーム：バックエンドから出力された OpenAPI を取り込み → `npx orval` を実行する流れにする
+<span class="itag p">提案</span> AI 時代の運用
+- 「API の型を直して」は **生成物ではなく OpenAPI へ**
+- **仕様の持ち主はたいていバックエンド**。変更はバックエンドと合意してから
+  - フロントの AI に頼むのは「仕様変更 PR の **下書き**」まで。確定は人
+- Code-first のチーム：バックエンドが出力した OpenAPI を取り込み → `npx orval`
 - AI は生成された型・hooks を **使って** 画面を実装する役に専念させる
 
 <div class="src">出典: https://learn.openapis.org/best-practices.html</div>
-
-<!-- 1分半。仕様の持ち主がバックエンドであることが多い点を強調。 -->
 
 ---
 
@@ -773,28 +737,21 @@ ESM 化・Node.js 22.18 以上・既定の **httpClient** が axios → fetch
 ## API 通信のルール
 - API 仕様の正は openapi.yaml。型や fetch 処理を手書きしない
 - src/api/generated/ は Orval の生成物。直接編集しない
-- API を変えるとき: openapi.yaml の変更案を作る → 人のレビューとバックエンドの合意
+- API を変えるとき: openapi.yaml の変更案 → 人のレビューとバックエンドの合意
   → npx orval → 生成物を使って実装
-- 画面からのデータ取得は生成された useXxx hooks を使う
-- テストの API モックは生成された *.msw.ts のハンドラーを使う
+- 画面のデータ取得は生成された useXxx hooks を使う
+- テストの API モックは生成された *.msw.ts を使う
 - 作業の最後に npx tsc --noEmit とテストを実行する
 ```
 
-- AI が独自の fetch や型を書き始めるのを **減らす効果が期待できる**（ルールがない状態よりも迷いにくい）
-- 生成物の冒頭にある `Do not edit manually.` も、AI にとって編集しないヒントになる
-
-<!-- 1分。 -->
+AI が独自の fetch や型を書き始めるのを **減らす効果が期待できる**
 
 ---
 
-<!-- _class: small -->
+## ③ AI に Orval の知識を渡す
+<span class="tag">公式</span>
 
-## ③ Orval の知識を渡す ／ ④ MSW で確認ループ
-
-<div class="cols">
-<div>
-
-<span class="itag">公式</span> **③ 公式の Agent Skill と LLM 向けドキュメント**
+**公式の Agent Skill**（Orval リポジトリに同梱）
 
 ```bash
 # Claude Code
@@ -805,16 +762,20 @@ ESM 化・Node.js 22.18 以上・既定の **httpClient** が axios → fetch
 npx skills add orval-labs/orval
 ```
 
-- Orval リポジトリ同梱のスキル。全クライアント・Zod・MSW・mutator / 認証・Hono などの設定ノウハウ
-- `https://orval.dev/llms.txt` ／ `llms-full.txt`：ドキュメントを AI が読みやすい形で提供
+- 全クライアント・Zod・MSW・認証（mutator）・Hono などの設定ノウハウを含む
+- **LLM 向けドキュメント**：`https://orval.dev/llms.txt` ／ `llms-full.txt`
 
-</div>
-<div>
+<div class="src">出典: https://github.com/orval-labs/orval/tree/master/skills ／ https://orval.dev/llms.txt</div>
 
-<span class="itag p">提案</span> **④ AI が自分で動かして確かめる**
+---
+
+## ④ MSW で確認ループを回す
+<span class="tag p">提案</span>
+
+AI は **自分で動かして確かめられる** と、手戻りが減る
 
 - バックエンドが未完成でも、**生成された MSW ハンドラー** で画面を動かせる
-- テストで正常系・エラー系・空データを作り分け、AI に検証させる
+- 正常系・エラー系・空データをテストで作り分け、AI に検証させる
 
 ```ts
 server.use(
@@ -822,20 +783,11 @@ server.use(
 );
 ```
 
-- モックも OpenAPI から生成されるので、AI が独自に作ったモックで仕様とズレるのを防げる
+- モックも OpenAPI から生成 → AI が独自に作ったモックで **仕様とズレない**
 
-</div>
-</div>
-
-<span class="itag p">提案</span> `orval.config.ts` の設定変更は AI に任せやすい作業。ただし生成結果の差分は人が確認する
-
-<div class="src">出典: https://github.com/orval-labs/orval/tree/master/skills ／ https://orval.dev/llms.txt ／ https://orval.dev/docs/guides/msw</div>
-
-<!-- 1分半。 -->
+<div class="src">出典（MSW 生成機能）: https://orval.dev/docs/guides/msw</div>
 
 ---
-
-<!-- _class: small -->
 
 ## ⑤ CI でガードする
 <span class="tag p">提案</span><span class="tag p2">公式</span>
@@ -843,35 +795,24 @@ server.use(
 ```yaml
 # 例：GitHub Actions の一部
 - run: npm ci
-- run: npx orval --outdated --fail-on-warnings  # 再生成漏れ・手編集を検出
-- run: npx tsc --noEmit                          # 型の整合性チェック
+- run: npx orval --outdated --fail-on-warnings   # 再生成漏れ・手編集を検出
+- run: npx tsc --noEmit                           # 型の整合性チェック
 - run: npm test
 ```
 
-### 公式オプション
-- `orval --outdated`：生成すると変わるファイルを **書き込まずに一覧表示**、差分があれば exit 1（仕様や設定の変更後の再生成漏れも、生成物の手編集も検出）
-- `--fail-on-warnings`：生成時の警告（React Query の版を検出できない等）でも失敗させる
-- 注意：`hooks.afterAllFilesWrite` や biome / oxfmt のフォーマッタを使う設定では `--outdated` が使えない → フォーマットは `output.formatter: 'prettier'` にする
+- `--outdated`（公式）：**書き込まずに** 差分を確認し、あれば exit 1
+- 人でも AI でも、**生成物を直接いじった変更** は止まる
+- 仕様の変更にフロントが追従していなければ **型エラーで止まる**
+- 注意：`hooks.afterAllFilesWrite` 等を使う設定では `--outdated` が使えない → `output.formatter` を使う
 
-### この CI で止まるもの
-- 人でも AI でも、**生成物を直接いじった変更**
-- OpenAPI が変わったのに、フロントのコードが追従していない変更（**型エラー**）
-
-<div class="src">出典: https://orval.dev/docs/reference/cli ／ https://learn.openapis.org/best-practices.html</div>
-
-<!-- 1分。 -->
+<div class="src">出典: https://orval.dev/docs/reference/cli</div>
 
 ---
-
-<!-- _class: small -->
 
 ## 逆方向の活用：API を AI のツールにする
 <span class="tag">公式</span>
 
 `client: 'mcp'` で OpenAPI から **MCP サーバー** を生成できる
-
-<div class="cols">
-<div>
 
 ```ts
 output: {
@@ -883,24 +824,11 @@ output: {
 }
 ```
 
-</div>
-<div>
-
-- 必要なもの：`@modelcontextprotocol/server` 2.x、`zod` 4.2 以上（SDK は Node.js 20 以上）
-- 生成物：`server.ts`（MCP ツールの定義）、`handlers.ts`、`http-client.ts` など
-- Docker イメージにして、Claude や Cline などの AI エージェントから呼び出す
-
-</div>
-</div>
-
-<span class="itag p">提案</span>
-
-- 社内 API を、**AI エージェントから呼べる道具** にできる（例：開発中に AI が検証環境の API でデータを確認）
-- ⚠ **更新系の API（POST / DELETE など）も AI から呼べるようになる**。検証環境・最小権限のトークンで使い、本番には向けない
+- 必要なもの：`@modelcontextprotocol/server` 2.x、`zod` 4.2 以上
+- <span class="itag p">提案</span> 社内 API を AI エージェントから呼べる道具にできる
+- ⚠ **更新系の API（POST / DELETE など）も AI から呼べる** → 検証環境・最小権限で使う
 
 <div class="src">出典: https://orval.dev/docs/guides/mcp</div>
-
-<!-- 1分。更新系 API の権限に注意。 -->
 
 ---
 
@@ -909,55 +837,93 @@ output: {
 
 | 注意点 | 内容 |
 |---|---|
-| **型は守れるが、実行時は別** | 生成される型は仕様どおりでも、実際のレスポンスの検証は既定でオフ（`runtimeValidation` で有効化） |
-| **エラー時の型** | 既定の fetch クライアントは 4xx/5xx でも例外にならない。`status` での分岐か `forceSuccessResponse` を |
-| **仕様の持ち主** | フロント側だけで OpenAPI を書き換えると、バックエンドとの単一の情報源が壊れる |
-| **出力の再現性** | Orval や TanStack Query などの版が違うと出力が変わる。バージョン固定と lockfile のコミット |
-| **AI の出力はレビュー前提** | ルール・スキル・CI は失敗を減らす仕組みで、保証ではない |
+| **型と実行時は別** | 実際のレスポンスの検証は既定でオフ（`runtimeValidation` で有効化） |
+| **エラー時の扱い** | 404 / 500 でも例外にならない。`status` で分岐を |
+| **仕様の持ち主** | フロントだけで OpenAPI を書き換えると、単一の情報源が壊れる |
+| **出力の再現性** | Orval や TanStack Query の版で出力が変わる。版を固定する |
+| **AI の出力** | ルール・スキル・CI は失敗を減らす仕組みで、保証ではない |
 
-<div class="src">出典: https://orval.dev/docs/reference/configuration/output（runtimeValidation・forceSuccessResponse・override.query.version）</div>
-
-<!-- 1分。 -->
+<div class="src">出典: https://orval.dev/docs/reference/configuration/output</div>
 
 ---
 
 ## まとめ
 
-<div class="cols three">
 <div class="card">
 
-### OpenAPI
-フロントとバックの約束事を機械可読で書いた標準。Design-first で、情報を1か所に
+**OpenAPI**：フロントとバックの約束事を、機械が読める形で書いた標準
 
 </div>
+
 <div class="card">
 
-### Orval
-OpenAPI から型・通信関数・hooks・MSW モックを生成。仕様変更は再生成で追従
+**Orval**：OpenAPI から型・通信関数・hooks・モックを生成。仕様変更は再生成で追従
 
 </div>
+
 <div class="card y">
 
-### AI 時代の組み込み方
-決まった形のコードは Orval、判断が要るコードは AI。AI には生成物を「使わせ」、ルール・公式スキル・MSW・CI で検証のレールを敷く
+**AI 時代**：決まった形は Orval、判断は AI。AI には生成物を **使わせ**、ルール・公式スキル・MSW・CI で検証のレールを敷く
 
-</div>
 </div>
 
 ### 次の一歩
-- https://orval.dev/playground でブラウザから試す、または手元で `npx orval` を実行してみる
-- 自分のチームの API に OpenAPI の定義があるか、誰が管理しているかを確認してみる
-
-<!-- 1分。Appendix は時間があれば紹介、なければ配布資料として案内。 -->
+- https://orval.dev/playground で試す、または手元で `npx orval` を実行してみる
+- 自分のチームの API に OpenAPI があるか、誰が管理しているかを確認してみる
 
 ---
 
 <!-- _class: chapter -->
 
 # Appendix
-# 類似ツールの紹介
+
+よく使う設定・類似ツールの紹介（配布資料）
 
 ---
+
+<!-- _class: appx -->
+
+## よく使う設定・オプション
+<span class="tag">公式</span>
+
+| やりたいこと | 設定 |
+|---|---|
+| **axios を使いたい** | `output.httpClient: 'axios'` |
+| **認証ヘッダー等を共通で付けたい** | `output.override.mutator`（自作の通信関数を差し込む） |
+| **実 API の URL を付けたい** | `output.baseUrl: 'https://api.example.com'` |
+| **一部のタグだけ生成したい** | `input.filters: { tags: ['todos'] }` |
+| **生成後にフォーマットしたい** | `output.formatter: 'prettier'` |
+| **古い生成物を消してから生成** | `orval --clean` |
+| **React Query v5 向けに確実に生成** | `output.override.query.version: 5` |
+| **エラーレスポンスを例外にしたい** | `output.override.fetch.forceSuccessResponse: true` |
+| **レスポンスを実行時にも検証したい** | `schemas: { type: 'zod' }` ＋ `override.fetch.runtimeValidation: true` |
+| **1操作1ファイルに分割したい** | `mode: 'tags-operations'` 系 |
+
+<div class="src">出典: https://orval.dev/docs/reference/configuration ／ https://orval.dev/docs/reference/configuration/output ／ https://orval.dev/docs/guides/custom-client ／ https://orval.dev/docs/reference/cli</div>
+
+---
+
+<!-- _class: appx -->
+
+## OpenAPI の主な構成要素
+<span class="tag">公式</span>
+
+| フィールド | 役割 |
+|---|---|
+| `openapi` | 使っている仕様のバージョン |
+| `info` | API のタイトル・バージョンなどのメタ情報 |
+| `servers` | API の接続先 URL |
+| `paths` | URL と HTTP メソッドごとの操作の定義 |
+| `components` | 再利用するスキーマ・パラメータ・レスポンス等 |
+| `security` | 認証方式の適用 |
+| `tags` | タグの説明（各操作の `tags` でグループ分け。Orval はこれでファイルを分割） |
+| `webhooks` | API 側から呼び出すコールバックの定義（3.1〜） |
+
+<div class="src">出典: https://spec.openapis.org/oas/latest.html</div>
+
+---
+
+<!-- _class: appx -->
 
 ## OpenAPI → TypeScript 生成ツールの比較
 
@@ -966,16 +932,16 @@ OpenAPI から型・通信関数・hooks・MSW モックを生成。仕様変更
 | **Orval** | 型・クライアント・各種 Query hooks・MSW・Zod・Hono・MCP | 設定ファイル1つで一式。フロント向け機能が充実 |
 | **Hey API**（`@hey-api/openapi-ts`） | SDK・型・スキーマ＋多数のプラグイン | プラグイン方式。HTTP クライアント・検証ライブラリの選択肢が広い |
 | **Kubb** | 型・クライアント・Query hooks・Zod・MSW・Faker・MCP など | プラグイン方式（公式16個）。独自プラグインも作れる |
-| **openapi-typescript** ＋ **openapi-fetch** | 型のみ（実行時コードなし）＋ 軽量 fetch クライアント | 生成物が小さい。型だけ欲しい場合に |
+| **openapi-typescript** ＋ **openapi-fetch** | 型のみ（実行時コードなし）＋ 軽量 fetch | 生成物が小さい。型だけ欲しい場合に |
 | **OpenAPI Generator** | 50以上のクライアントジェネレーター・40以上のサーバースタブ・ドキュメント | 多言語対応の老舗。Java 製（npm ラッパーあり） |
 
 <div class="src">出典: https://orval.dev ／ https://heyapi.dev ／ https://kubb.dev ／ https://openapi-ts.dev ／ https://openapi-generator.tech</div>
 
 ---
 
-<!-- _class: small -->
+<!-- _class: appx -->
 
-## 各ツールのポイント
+## Hey API と Kubb
 <span class="tag">公式</span>
 
 <div class="cols">
@@ -997,6 +963,18 @@ OpenAPI から型・通信関数・hooks・MSW モックを生成。仕様変更
 - `npx kubb init` で設定ファイルを作成。独自プラグインも書ける
 
 </div>
+</div>
+
+<div class="src">出典: https://heyapi.dev/openapi-ts/get-started ／ https://kubb.dev/</div>
+
+---
+
+<!-- _class: appx -->
+
+## openapi-typescript と OpenAPI Generator
+<span class="tag">公式</span>
+
+<div class="cols">
 <div class="card g">
 
 ### openapi-typescript ＋ openapi-fetch
@@ -1017,9 +995,11 @@ OpenAPI から型・通信関数・hooks・MSW モックを生成。仕様変更
 </div>
 </div>
 
-<div class="src">出典: https://heyapi.dev/openapi-ts/get-started ／ https://kubb.dev/ ／ https://openapi-ts.dev/introduction ／ https://openapi-ts.dev/openapi-fetch/ ／ https://openapi-generator.tech/</div>
+<div class="src">出典: https://openapi-ts.dev/introduction ／ https://openapi-ts.dev/openapi-fetch/ ／ https://openapi-generator.tech/</div>
 
 ---
+
+<!-- _class: appx -->
 
 ## 選び方の目安
 <span class="tag p">提案</span>
@@ -1036,6 +1016,8 @@ OpenAPI から型・通信関数・hooks・MSW モックを生成。仕様変更
 - 導入前に Playground や小さなサンプルで **生成物を実際に見て比較** するのがおすすめ
 
 ---
+
+<!-- _class: appx -->
 
 ## 参考資料（公式）
 
