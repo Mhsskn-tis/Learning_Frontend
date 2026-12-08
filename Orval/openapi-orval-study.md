@@ -820,7 +820,7 @@ type getTodoResponse =
 <br>
 
 - ブラウザ標準の `fetch` を使う。**追加のライブラリは不要**
-- 戻り値は **`{ data, status, headers }`** → だから `data.data.title` になる
+- 戻り値は **`{ data, status, headers }`**（中身・HTTPステータス・ヘッダーをまとめた箱）→ だから `data.data.title` になる
 
 ---
 
@@ -840,7 +840,7 @@ export const getTodo = (todoId: number, options?: AxiosRequestConfig)
 
 - Axios の **`axios.get`** を使う
 - 戻り値は **`AxiosResponse<Todo>`**（Axiosのレスポンスそのもの）→ これも `data.data.title`
-- `import axios from 'axios'` ＝ **アプリ全体で共有のaxios** をそのまま使っている
+- `import axios from 'axios'` ＝ **アプリ全体で共有のaxios**（何も設定していない標準のaxios）をそのまま使っている
   → BASE URL や認証ヘッダーをどう設定する？ → **次の章（custom instance）**
 
 ---
@@ -871,6 +871,7 @@ export const getTodo = (todoId: number, options?: AxiosRequestConfig)
 <span class="tag tag-green">第3回 TanStack Query</span>
 
 第3回では、通信関数の中で **自分で例外を投げて** いた
+（例外＝`throw` されたエラー。TanStack Query は例外を受け取ると `isError: true` にする）
 
 ```typescript
 if (!res.ok) throw new Error('failed');   // ← これがあるから isError が true になる
@@ -946,13 +947,17 @@ BASE URL・認証・共通エラー処理を1か所にまとめる
 
 ## なぜ custom instance が必要か
 
+<div class="box">
+
+**custom instance とは：** `Axios.create()` で作った、**BASE URL などを設定済みのアプリ専用の axios** のこと。Orvalの生成コードにこれを使わせる
+
+</div>
+
 Axios 版の生成コードは **共有の `axios` をそのまま** 使っていた
 
 ```typescript
 return axios.get(`/todos/${todoId}`, options);   // BASE URL は？ トークンは？
 ```
-
-<br>
 
 **実務で必ず出てくる要望**
 
@@ -960,14 +965,7 @@ return axios.get(`/todos/${todoId}`, options);   // BASE URL は？ トークン
 - 全リクエストに **認証トークン** を付けたい
 - 401（認証切れ）なら **ログイン画面へ戻す** など、**全APIで共通のエラー処理** をしたい
 
-<br>
-
-<div class="box">
-
-生成コードは手で直せない → **自分で作った axios インスタンスを Orval に使わせる**
-（アプリ専用の設定にできる・中身だけ返せる・エラーの型を決められる・1ファイルにまとまる）
-
-</div>
+→ 生成コードは手で直せないので、**custom instance を Orval に使わせて** 1か所で設定する
 
 ---
 
@@ -998,6 +996,12 @@ AXIOS_INSTANCE（自分で書く）
 
 ## 設定：`orval.config.ts`
 
+<div class="box">
+
+**mutator とは：** Orvalの生成コードが通信するときに呼ぶ関数を、**自分で書いた関数に差し替える** 設定
+
+</div>
+
 ```typescript
 // orval.config.ts
 export default defineConfig({
@@ -1017,8 +1021,6 @@ export default defineConfig({
   },
 });
 ```
-
-<br>
 
 `mutator` を指定すると、生成される通信関数が **すべて `customInstance` 経由** になる
 
@@ -1046,12 +1048,19 @@ export const customInstance = <T>(
 ```
 
 - **BASE URL は環境変数から**：`.env.development` / `.env.production` で切り替え
+  （環境変数＝`.env` ファイルに書いた値をコードから読む仕組み。環境ごとにファイルを分けられる）
   - Vite：`import.meta.env.VITE_〜`　Next.js：`process.env.NEXT_PUBLIC_〜`
 - `.then(({ data }) => data)` → **レスポンスの中身だけ** を返す
 
 ---
 
 ## `custom-instance.ts` ② リクエストの共通処理
+
+<div class="box">
+
+**interceptor とは：** axios で、**すべてのリクエスト（送る前）・レスポンス（受け取った後）に共通の処理を差し込む** 仕組み
+
+</div>
 
 **request interceptor：全リクエストの送信前に呼ばれる**
 
@@ -1090,7 +1099,7 @@ AXIOS_INSTANCE.interceptors.response.use(
 );
 ```
 
-- **全APIで共通** のエラー処理を1か所に書ける（＝広域エラーハンドリング）
+- **全APIで共通** のエラー処理を1か所に書ける（＝広域エラーハンドリング：画面ごとに書かず、アプリ全体でまとめてエラーを処理すること）
 - 最後に `Promise.reject(error)` → hooks の `isError` / `error` にも届く
 
 ---
@@ -1107,7 +1116,7 @@ export type BodyType<BodyData> = BodyData;
 
 <br>
 
-- この2つを export しておくと、Orval が生成コードで使ってくれる
+- この2つを export しておくと、Orval が生成コードの型として使ってくれる（生成された hooks の `error` やリクエストボディの型が、ここで決めた型になる）
 - `ErrorType` → `useGetTodo` の `error` が **`AxiosError` 型** になる
   → `error.response?.status` などが型安全に書ける
 - `BodyType` → 送信前にデータを加工する場合（キャメルケース変換など）に型を合わせられる
