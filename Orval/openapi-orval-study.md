@@ -538,6 +538,28 @@ OpenAPI → TypeScript クライアントを自動生成するツール
 
 ---
 
+## Orvalとは
+
+> **Orval** は OpenAPI 仕様から TypeScript のクライアントコード・型定義・テスト用モックを生成するコードジェネレーターです。
+> — orval.dev
+
+<br>
+
+- オープンソース（MIT ライセンス）。OpenAPI v3 / Swagger v2 を読み込める
+- **TanStack Query / SWR / Fetch / Axios** など主要ライブラリに対応
+- 設定ファイル（`orval.config.ts`）で細かく制御できる
+- **MSW（Mock Service Worker）** のモックも生成できる
+
+<br>
+
+<div class="box">
+
+**ひとことで言うと：** OpenAPIのYAMLから「型安全なAPIフック」を自動生成してくれるツール
+
+</div>
+
+---
+
 ## 全体像：OpenAPI・Orval とこれまでの回のつながり
 
 <svg class="flow" viewBox="0 0 1120 465" xmlns="http://www.w3.org/2000/svg" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">
@@ -591,28 +613,6 @@ OpenAPI → TypeScript クライアントを自動生成するツール
 </svg>
 
 <span class="tag tag-green">過去の回</span> で手書きしたものが、OpenAPIから **まとめて生成される**。3章・4章は「通信関数」の中身の話
-
----
-
-## Orvalとは
-
-> **Orval** は OpenAPI 仕様から TypeScript のクライアントコード・型定義・テスト用モックを生成するコードジェネレーターです。
-> — orval.dev
-
-<br>
-
-- オープンソース（MIT ライセンス）。OpenAPI v3 / Swagger v2 を読み込める
-- **TanStack Query / SWR / Fetch / Axios** など主要ライブラリに対応
-- 設定ファイル（`orval.config.ts`）で細かく制御できる
-- **MSW（Mock Service Worker）** のモックも生成できる
-
-<br>
-
-<div class="box">
-
-**ひとことで言うと：** OpenAPIのYAMLから「型安全なAPIフック」を自動生成してくれるツール
-
-</div>
 
 ---
 
@@ -919,29 +919,6 @@ server.use(
 <br>
 
 > **冪等性：** 同じ入力から何度実行しても、同じ結果になること。レビューは「仕様の差分」だけ見ればよくなる
-
----
-
-## 注意：型は「実行時のチェック」ではない
-
-<span class="tag tag-green">第2回 Zod</span>
-
-<div class="warning-box">
-
-TypeScriptの型は **コンパイル時** のチェックだけ。APIが実際に返したデータが型どおりかは、**実行時には確認されない**。
-
-</div>
-
-<br>
-
-- 第2回では `z.infer` で「静的な型」と「実行時の検証」をつなげた。APIのレスポンスにも同じ考え方が使える
-- Orvalは **Zodスキーマも生成できる**（`schemas: { type: 'zod' }`）
-- fetch版なら、生成したZodでレスポンスを実行時に検証することもできる
-  （`override.fetch.runtimeValidation: true`。mutator を使う場合は対象外。設定は Appendix 参照）
-
-<br>
-
-> 第2回で手書きした `z.object({...})` のようなスキーマも、OpenAPIから作れるということ
 
 ---
 
@@ -1446,12 +1423,13 @@ AIとOrvalの特性を踏まえて、PJに組み込む
 |---|---|---|
 | <strong style="white-space:nowrap">役割</strong> | 与えられた情報（画面仕様・ルール・生成物など）をもとに **推論で生成** する（yaml、Orval生成物を組み込んだ画面の実装、テスト）。足りない情報も推論で補う | yaml を決まった形に **変換** する（型・hooks・Zod・MSWモック）。yaml に無いものは作らない |
 | <strong style="white-space:nowrap">出力</strong> | 同じ指示でも毎回 **揺れる** | 仕様・設定・版が同じなら **毎回同じ**（冪等） |
+| <strong style="white-space:nowrap">コスト</strong> | 生成のたびに **利用料（トークン）と待ち時間** がかかる。やり直すほど増える | **無料**（OSS）。手元で **数秒・何度でも** 再生成できる |
 
 <br>
 
 <div class="success-box">
 
-**AIは「推論による生成」、Orvalは「仕様どおりの変換」。** その間を **yaml（SSoT）** と **チェックの仕組み** でつなぐ
+**AIは「推論による生成」、Orvalは「仕様どおりの変換」。** その間を **yaml（SSoT）** と **チェックの仕組み** でつなぐ<br>決まった形に変換できるもの（型・hooks・モック）はOrvalに任せ、AIは推論が要る部分に使うと **正確で安い**
 
 </div>
 
@@ -1679,33 +1657,14 @@ rules:
 
 | 段階 | 担当 | 何を確かめるか | 道具 |
 |---|---|---|---|
-| **1. 書いた直後** | AI自身 | lint・型チェックを自分で実行して直す | yaml作成の手順書 |
-| **2. 規約チェック** | 機械 | 命名・4xx・説明の書き漏れなど、ルール違反 | Redocly lint |
-| **3. 破壊的変更チェック** | 機械 | 変更前（main）の yaml と比べて、項目の削除・型の変更・任意→必須など、**今動いている画面を壊す変更** がないか | oasdiff |
-| **4. 生成物・型チェック** | 機械 | yaml を直したのに **再生成し忘れていないか**、生成物を **手で書き換えていないか**、画面のコードが **生成された型どおりか** | `orval --outdated`・tsc |
-| **5. テスト** | 機械 | 生成された MSW モック（偽のAPI）を使って、**画面が期待どおりに動くか** | Vitest・React Testing Library（＋MSW） |
-| **6. 人のレビュー** | yamlのオーナー | **業務として正しいか**（次のスライド） | レビュー観点のチェックリスト |
+| <strong style="white-space:nowrap">1. 書いた直後</strong> | AI自身 | lint・型チェックを自分で実行して直す | yaml作成の手順書 |
+| <strong style="white-space:nowrap">2. 規約チェック</strong> | 機械 | 命名・4xx・説明の書き漏れなど、ルール違反 | Redocly lint |
+| <strong style="white-space:nowrap">3. テスト</strong> | 機械 | 生成された MSW モック（偽のAPI）を使って、**画面が期待どおりに動くか** | Vitest・React Testing Library（＋MSW） |
+| <strong style="white-space:nowrap">4. 人のレビュー</strong> | <span style="white-space:nowrap">yamlのオーナー</span> | **業務として正しいか**（画面仕様との一致・業務用語・エラーケースなど） | レビュー観点のチェックリスト |
 
 <br>
 
 <span class="small-note">※ どこまで自動化（手順書化・フック化・CI化）するかは、一度に決めず、運用しながら様子を見て段階的に組み込む。CIへの組み込み例は Appendix 参照</span>
-
----
-
-## 人がレビューする観点（機械では見られないもの）
-
-| 観点 | 確認すること |
-|---|---|
-| **画面仕様との一致** | 項目・必須・文字数などが、画面仕様・項目定義書と合っているか |
-| **既存資産との整合** | 項目名・型がDBや既存APIと合っているか（対応表と突き合わせる） |
-| **必須・null の妥当性** | 「本当に空になることがあるか」を業務で判断する |
-| **エラーケース** | 重複（409）・権限なし（403）など、業務上起きるエラーが定義されているか |
-| **互換性** | 破壊的変更の警告が出たとき、既存画面への影響と移行手順があるか |
-| **業務用語として正しいか** | ルール上は正しい名前でも、業務で通じる言葉か |
-
-<br>
-
-> AIにルールを渡して **一次レビュー** をさせるのは有効。ただし **承認するのは人**
 
 ---
 
@@ -1747,7 +1706,7 @@ rules:
 </svg>
 
 - AIが **判断に迷った・仕様どおりに実装できなかった** 箇所は、ルールに **言語化できていない** 可能性がある → ルールに足して **もう一度生成し、結果に反映されるか確かめる**
-- 同じ指摘が **2回出たら** ルール化を検討する。PRテンプレートに「ルールに戻すべき指摘」欄を作る
+- 同じ指摘が **2回出たら** ルール化を検討する
 - ルールの変更も **PRで出してチームで合意** してから反映する。古くなったルール・矛盾するルールは定期的に見直す
 
 ---
