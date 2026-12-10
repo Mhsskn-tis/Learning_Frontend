@@ -365,8 +365,8 @@ style: |
 3. **FetchとAxiosで生成結果はどう違う？**
 4. **Axios custom instance** — BASE URL・共通エラー処理の入れ方
 5. **AI時代のOrval活用** — AIとOrvalの役割分担と、PJへの組み込み
-6. **まとめ** — 今日のポイントとディスカッション
-7. **（Appendix）よく使う設定・類似ツール**（配布資料）
+6. **まとめ** — 今日のポイントとデモの流れ
+7. **（Appendix）ハマりどころ・類似ツール**（配布資料）
 
 <br>
 
@@ -1585,8 +1585,7 @@ AIとOrvalの特性を踏まえて、PJに組み込む
 
 <div class="box">
 
-**置き場所：** `docs/openapi-rules.md`（人とAIが読む）＋ `redocly.yaml`（機械で見られる部分を lint に）。AIには手順書から参照させる（AIへの渡し方は Appendix）
-**ルールの具体例** は Appendix「yaml作成ルールの例」を参照
+**置き場所：** `docs/openapi-rules.md`（人とAIが読む）＋ `redocly.yaml`（機械で見られる部分を lint に）
 
 </div>
 
@@ -1645,14 +1644,14 @@ rules:
 
 | 段階 | 担当 | 何を確かめるか | 道具 |
 |---|---|---|---|
-| <strong style="white-space:nowrap">1. 書いた直後</strong> | AI自身 | lint・型チェックを自分で実行して直す | yaml作成の手順書 |
+| <strong style="white-space:nowrap">1. 書いた直後</strong> | AI自身 | lint・型チェックを自分で実行して直す | Redocly lint・tsc（AIに実行させる） |
 | <strong style="white-space:nowrap">2. 規約チェック</strong> | 機械 | 命名・4xx・説明の書き漏れなど、ルール違反 | Redocly lint（前のスライド） |
 | <strong style="white-space:nowrap">3. テスト</strong> | 機械 | 生成された MSW モック（偽のAPI）を使って、**画面が期待どおりに動くか** | Vitest・React Testing Library（＋MSW） |
 | <strong style="white-space:nowrap">4. 人のレビュー</strong> | <span style="white-space:nowrap">yamlのオーナー</span> | **業務として正しいか**（画面仕様との一致・業務用語・エラーケースなど） | レビュー観点のチェックリスト |
 
 <br>
 
-<span class="small-note">※ どこまで自動化（手順書化・フック化・CI化）するかは、一度に決めず、運用しながら様子を見て段階的に組み込む。CIへの組み込み例は Appendix 参照</span>
+<span class="small-note">※ どこまで自動化するかは、一度に決めず、運用しながら様子を見て段階的に組み込む</span>
 
 ---
 
@@ -1702,41 +1701,7 @@ rules:
 
 # 6. まとめ
 
-今日のポイントとディスカッション
-
----
-
-## まとめ
-
-<svg class="flow" viewBox="0 0 1120 275" xmlns="http://www.w3.org/2000/svg" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">
-<defs><marker id="Ea" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="Eb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker><marker id="Eo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e85d04"/></marker></defs>
-<rect x="0" y="20" width="250" height="130" rx="12" fill="#0066cc" stroke="#0066cc" stroke-width="2"/>
-<text x="125" y="66" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" font-family="monospace">openapi.yaml</text>
-<text x="125" y="100" font-size="14" fill="#dbeafe" text-anchor="middle">仕様の唯一の情報源</text>
-<text x="125" y="122" font-size="14" fill="#dbeafe" text-anchor="middle">Single Source of Truth</text>
-<line x1="250" y1="85" x2="284" y2="85" stroke="#475569" stroke-width="2.5" marker-end="url(#Ea)"/>
-<rect x="288" y="20" width="250" height="130" rx="12" fill="#fff" stroke="#0066cc" stroke-width="2"/>
-<text x="413" y="66" font-size="20" font-weight="700" fill="#0066cc" text-anchor="middle">Orval で生成</text>
-<text x="413" y="100" font-size="14" fill="#1a1a2e" text-anchor="middle">型・hooks・Zod</text>
-<text x="413" y="122" font-size="14" fill="#1a1a2e" text-anchor="middle">MSWモック</text>
-<line x1="538" y1="85" x2="572" y2="85" stroke="#475569" stroke-width="2.5" marker-end="url(#Ea)"/>
-<rect x="576" y="20" width="250" height="130" rx="12" fill="#fff" stroke="#0066cc" stroke-width="2"/>
-<text x="701" y="66" font-size="20" font-weight="700" fill="#0066cc" text-anchor="middle" font-family="monospace">custom instance</text>
-<text x="701" y="100" font-size="14" fill="#1a1a2e" text-anchor="middle">BASE URL・認証・</text>
-<text x="701" y="122" font-size="14" fill="#1a1a2e" text-anchor="middle">共通エラーを1か所に</text>
-<line x1="826" y1="85" x2="860" y2="85" stroke="#475569" stroke-width="2.5" marker-end="url(#Ea)"/>
-<rect x="864" y="20" width="250" height="130" rx="12" fill="#fff" stroke="#0066cc" stroke-width="2"/>
-<text x="989" y="66" font-size="20" font-weight="700" fill="#0066cc" text-anchor="middle">画面・AI が使う</text>
-<text x="989" y="100" font-size="14" fill="#1a1a2e" text-anchor="middle">生成物を「地図」にして</text>
-<text x="989" y="122" font-size="14" fill="#1a1a2e" text-anchor="middle">推測で書かない</text>
-<line x1="125" y1="150" x2="125" y2="196" stroke="#475569" stroke-width="2" marker-end="url(#Ea)"/>
-<rect x="0" y="200" width="250" height="70" rx="12" fill="#fff" stroke="#64748b" stroke-width="2"/>
-<text x="125" y="230" font-size="17" font-weight="700" fill="#1a1a2e" text-anchor="middle">Swagger UI</text>
-<text x="125" y="254" font-size="13.5" fill="#64748b" text-anchor="middle">APIドキュメント</text>
-<rect x="288" y="200" width="826" height="70" rx="12" fill="#e8f5ec" stroke="#2d9a4e" stroke-width="2"/>
-<text x="701" y="231" font-size="17" font-weight="700" fill="#2d9a4e" text-anchor="middle">仕様が変わったら：yaml を直して再生成するだけ</text>
-<text x="701" y="255" font-size="14" fill="#1a1a2e" text-anchor="middle">仕様とのズレは、実行前に「型エラー」として見つかる</text>
-</svg>
+今日のポイントとデモの流れ
 
 ---
 
@@ -1750,13 +1715,29 @@ rules:
 
 ---
 
-## ディスカッションのお題（例）
+## デモの前提と流れ
 
-- 生成物（`src/api/generated/`）は **Gitにコミットする？** それとも毎回生成する？
-- 自分たちのプロジェクトなら **Fetch と Axios** どちらを選ぶ？ 理由は？
-- OpenAPI は **誰が管理する？** Design-first と Code-first、どちらが現実的？
-- エラー処理は **どこまで共通（interceptor）** にして、どこから **画面ごと** にする？
-- AIにAPIまわりのコードを書かせるとき、**どんなルール** を決めておきたい？
+**前提：どんな構成で作っているか**
+
+- 題材は講義と同じ **Todo**（一覧・追加・完了の切り替え・削除）
+- `openapi.yaml` は **用意済み**（yaml作成ルールに沿って作成）
+- 画面は React ＋ TanStack Query ＋ Zod。通信は **Axios ＋ custom instance**（4章の形）
+- バックエンドは無し。Orval が生成した **MSW のモック** で動かす
+
+**流れ**
+
+<svg class="flow" viewBox="-2 -2 1124 166" xmlns="http://www.w3.org/2000/svg" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">
+<defs><marker id="Da" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect x="0" y="8" width="196" height="150" rx="12" fill="#fff" stroke="#0066cc" stroke-width="2"/><circle cx="28" cy="36" r="15" fill="#0066cc"/><text x="28" y="42" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">1</text><text x="112" y="42" font-size="17" font-weight="700" fill="#0066cc" text-anchor="middle">Orvalを実行</text><text x="98" y="84" font-size="14" fill="#1a1a2e" text-anchor="middle">yaml から</text><text x="98" y="106" font-size="14" fill="#1a1a2e" text-anchor="middle">1コマンドで生成</text><rect x="58" y="124" width="80" height="24" rx="12" fill="#fff4e6" stroke="#e85d04" stroke-width="1.2"/><text x="98" y="141" font-size="13" font-weight="700" fill="#e85d04" text-anchor="middle">講義 2章</text>
+<rect x="231" y="8" width="196" height="150" rx="12" fill="#fff" stroke="#0066cc" stroke-width="2"/><circle cx="259" cy="36" r="15" fill="#0066cc"/><text x="259" y="42" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">2</text><text x="343" y="42" font-size="17" font-weight="700" fill="#0066cc" text-anchor="middle">生成物を見る</text><text x="329" y="84" font-size="14" fill="#1a1a2e" text-anchor="middle">型・通信関数・hooks</text><text x="329" y="106" font-size="14" fill="#1a1a2e" text-anchor="middle">Zod・モック</text><rect x="289" y="124" width="80" height="24" rx="12" fill="#fff4e6" stroke="#e85d04" stroke-width="1.2"/><text x="329" y="141" font-size="13" font-weight="700" fill="#e85d04" text-anchor="middle">講義 2章</text>
+<rect x="462" y="8" width="196" height="150" rx="12" fill="#fff" stroke="#0066cc" stroke-width="2"/><circle cx="490" cy="36" r="15" fill="#0066cc"/><text x="490" y="42" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">3</text><text x="574" y="42" font-size="17" font-weight="700" fill="#0066cc" text-anchor="middle">画面に組み込む</text><text x="560" y="84" font-size="14" fill="#1a1a2e" text-anchor="middle">完成したコードで</text><text x="560" y="106" font-size="14" fill="#1a1a2e" text-anchor="middle">使い方を説明</text><rect x="520" y="124" width="80" height="24" rx="12" fill="#fff4e6" stroke="#e85d04" stroke-width="1.2"/><text x="560" y="141" font-size="13" font-weight="700" fill="#e85d04" text-anchor="middle">講義 3・4章</text>
+<rect x="693" y="8" width="196" height="150" rx="12" fill="#fff" stroke="#0066cc" stroke-width="2"/><circle cx="721" cy="36" r="15" fill="#0066cc"/><text x="721" y="42" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">4</text><text x="805" y="42" font-size="17" font-weight="700" fill="#0066cc" text-anchor="middle">モックで動かす</text><text x="791" y="84" font-size="14" fill="#1a1a2e" text-anchor="middle">トークンの付与</text><text x="791" y="106" font-size="14" fill="#1a1a2e" text-anchor="middle">401でログイン画面へ</text><rect x="751" y="124" width="80" height="24" rx="12" fill="#fff4e6" stroke="#e85d04" stroke-width="1.2"/><text x="791" y="141" font-size="13" font-weight="700" fill="#e85d04" text-anchor="middle">講義 4章</text>
+<rect x="924" y="8" width="196" height="150" rx="12" fill="#fff" stroke="#0066cc" stroke-width="2"/><circle cx="952" cy="36" r="15" fill="#0066cc"/><text x="952" y="42" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">5</text><text x="1036" y="42" font-size="17" font-weight="700" fill="#0066cc" text-anchor="middle">lintで確かめる</text><text x="1022" y="84" font-size="14" fill="#1a1a2e" text-anchor="middle">yaml のルール違反を</text><text x="1022" y="106" font-size="14" fill="#1a1a2e" text-anchor="middle">見つける</text><rect x="982" y="124" width="80" height="24" rx="12" fill="#fff4e6" stroke="#e85d04" stroke-width="1.2"/><text x="1022" y="141" font-size="13" font-weight="700" fill="#e85d04" text-anchor="middle">講義 5章</text>
+<line x1="199" y1="83" x2="225" y2="83" stroke="#475569" stroke-width="2.5" marker-end="url(#Da)"/>
+<line x1="430" y1="83" x2="456" y2="83" stroke="#475569" stroke-width="2.5" marker-end="url(#Da)"/>
+<line x1="661" y1="83" x2="687" y2="83" stroke="#475569" stroke-width="2.5" marker-end="url(#Da)"/>
+<line x1="892" y1="83" x2="918" y2="83" stroke="#475569" stroke-width="2.5" marker-end="url(#Da)"/>
+</svg>
 
 ---
 
@@ -1776,379 +1757,7 @@ rules:
 <!-- _class: section-divider -->
 
 # Appendix
-## よく使う設定・類似ツールの紹介（配布資料）
-
----
-
-<!-- _class: appendix -->
-
-## yaml作成ルールの例 1：エンドポイント・operationId
-
-| 項目 | ルール | ○ よい例 | × 悪い例 | lint |
-|---|---|---|---|---|
-| パス | 名詞の複数形・小文字のケバブケース | `/todos`、`/todo-lists` | `/getTodos`、`/todo_list` | ○ |
-| 階層 | 親子関係は2階層まで | `/projects/{projectId}/todos` | 3階層以上のネスト | |
-| パスパラメータ | `xxxId` の形 | `{todoId}` | `{id}`、`{todo_id}` | ○ |
-| メソッド | 取得 GET／作成 POST／部分更新 PATCH／削除 DELETE | `PATCH /todos/{todoId}` | `POST /todos/update` | |
-| operationId | 「動詞＋名詞」。動詞は `list`・`get`・`create`・`update`・`delete` | `listTodos`、`getTodo` | `fetchTodo`、`todoGet` | ○ |
-| tags | 業務単位で各operationに1つ | `todos` | 画面単位・複数付与 | ○ |
-
-<br>
-
-> operationId は **そのまま関数名・hooks名** になる（`listTodos` → `useListTodos`）。命名がぶれると、AIも人も呼ぶ名前を推測することになる
-
----
-
-<!-- _class: appendix -->
-
-## yaml作成ルールの例 2：項目名・型定義
-
-| 項目 | ルール | 例 |
-|---|---|---|
-| 項目名 | camelCase。略語を勝手に作らず、**既存DB・既存APIとの対応表** を持つ | `departmentCode`（DB：`DEPT_CD`） |
-| ID | 自分は `id`、参照先は `xxxId`。型（数値 or 文字列）はPJで統一 | `id`、`projectId` |
-| 日時・日付 | 文字列 ＋ `format`。名前は日時 `〜At`、日付 `〜Date` | `createdAt`（date-time）、`dueDate`（date） |
-| 区分値 | `enum` ＋ 各値の意味を `description` に | `status: [open, done]` |
-| 金額・数量 | 整数（`integer`）。単位を `description` に書く | `price`（円・税込） |
-| 型の置き場所 | `components/schemas` に切り出し `$ref` で参照 | `Todo`、`TodoCreateRequest` |
-| 型の名前 | PascalCase。入力は `〜CreateRequest`・`〜UpdateRequest` | `TodoUpdateRequest` |
-
-<br>
-
-<div class="warning-box">
-
-**項目名は「業務用語」。** ルール上は正しくても、DBや既存画面と名前がずれていないかは **人が見る**（AIには分からない）
-
-</div>
-
----
-
-<!-- _class: appendix -->
-
-## yaml作成ルールの例 3：必須・任意・null の決め
-
-<div class="cols">
-
-<div>
-
-| | null を許さない | null を許す |
-|---|---|---|
-| **必須**<br>（項目は必ずある） | `title: string`<br>常に値がある | `note: string \| null`<br>項目はあるが空のことがある |
-| **任意**<br>（項目が無いことがある） | `title?: string`<br>送らない＝変更しない | `note?: string \| null`<br>**原則禁止**（意味が2通りになる） |
-
-</div>
-
-<div>
-
-**PJのルール（例）**
-
-- **レスポンス：** 全項目を `required` にする。値が無いことがある項目は **null を許す**（項目自体は必ず返す）
-- **作成（POST）：** 入力が必須の項目だけ `required`
-- **部分更新（PATCH）：** 全項目を任意に。**送らない＝変更しない、`null`＝空にする**
-- null 許容は 3.1 の書き方 `type: [string, 'null']`
-
-</div>
-
-</div>
-
-<div class="box">
-
-**`required` を書き忘れると、全項目が `?` になる。** AIは `?.` だらけのコードを書き、本当に空のことがある項目が埋もれる
-
-</div>
-
----
-
-<!-- _class: appendix -->
-
-## yaml作成ルールの例 4：共通項目・説明
-
-| 項目 | ルール |
-|---|---|
-| **エラーレスポンス** | 4xx・5xx は共通の `ErrorResponse`（`code`・`message`）。各operationに4xxを最低1つ |
-| **ページング** | クエリは `page`・`size`。レスポンスは `items`・`total` を持つ `〜Page` 型 |
-| **監査項目** | `createdAt`・`updatedAt` は `readOnly: true`（入力には出さない） |
-| **認証** | `securitySchemes` で定義し全体に適用。トークンの付与は custom instance 側 |
-| **説明** | `summary`（何をするか1行）と `description`（並び順・権限などの業務ルール）を必ず書く |
-| **例** | 各項目に `example`。MSWモックの値になり、AIも値の形を推測しなくて済む |
-
-<br>
-
-> `summary`・`description` は **JSDoc** になり、AIはそれを読んで呼び方を判断する。**yamlに書いた分だけ、AIの推測が減る**
-
----
-
-<!-- _class: appendix -->
-
-## AIへの渡し方：3つの置き場所を使い分ける
-
-<svg class="flow" viewBox="0 0 1120 308" xmlns="http://www.w3.org/2000/svg" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">
-<defs><marker id="Pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="Pb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker><marker id="Po" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e85d04"/></marker></defs>
-<rect x="0" y="0" width="740" height="306" rx="14" fill="#f1f5f9"/>
-<text x="20" y="32" font-size="17" font-weight="700" fill="#1a1a2e">AIに守らせる（指示）</text>
-<text x="20" y="56" font-size="13" fill="#64748b">AIが読んで従う。読まれなかったり、守られなかったりすることもある</text>
-<rect x="20" y="72" width="340" height="218" rx="12" fill="#fff" stroke="#0066cc" stroke-width="2"/>
-<path d="M20 84 a12 12 0 0 1 12 -12 h316 a12 12 0 0 1 12 12 v34 h-340 z" fill="#0066cc"/>
-<text x="190.0" y="102" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">常に読む指示ファイル</text>
-<text x="36" y="146" font-size="12" fill="#64748b">適用範囲</text>
-<text x="36" y="168" font-size="15" font-weight="700" fill="#0066cc">すべての作業（毎回読まれる）</text>
-<text x="36" y="198" font-size="12" fill="#64748b">書くこと</text>
-<text x="36" y="220" font-size="15" font-weight="700" fill="#1a1a2e">最小限の禁止事項（数行）</text>
-<text x="36" y="250" font-size="12" fill="#64748b">ツールでの例</text>
-<text x="36" y="272" font-size="13" fill="#1a1a2e">AGENTS.md・CLAUDE.md・copilot-instructions.md</text>
-<rect x="380" y="72" width="340" height="218" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
-<path d="M380 84 a12 12 0 0 1 12 -12 h316 a12 12 0 0 1 12 12 v34 h-340 z" fill="#7c3aed"/>
-<text x="550.0" y="102" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">必要なときに読む手順書</text>
-<text x="396" y="146" font-size="12" fill="#64748b">適用範囲</text>
-<text x="396" y="168" font-size="15" font-weight="700" fill="#7c3aed">yamlを触る作業だけ（呼んだとき）</text>
-<text x="396" y="198" font-size="12" fill="#64748b">書くこと</text>
-<text x="396" y="220" font-size="15" font-weight="700" fill="#1a1a2e">yaml作成・修正の手順とルール</text>
-<text x="396" y="250" font-size="12" fill="#64748b">ツールでの例</text>
-<text x="396" y="272" font-size="13" fill="#1a1a2e">スキル・カスタムコマンド・プロンプトファイル</text>
-<rect x="760" y="0" width="360" height="306" rx="14" fill="#e8f5ec"/>
-<text x="780" y="32" font-size="17" font-weight="700" fill="#1a1a2e">仕組みで守る（強制）</text>
-<text x="780" y="56" font-size="13" fill="#64748b">AIの判断に関係なく、必ず実行される</text>
-<rect x="780" y="72" width="320" height="218" rx="12" fill="#fff" stroke="#2d9a4e" stroke-width="2"/>
-<path d="M780 84 a12 12 0 0 1 12 -12 h296 a12 12 0 0 1 12 12 v34 h-320 z" fill="#2d9a4e"/>
-<text x="940.0" y="102" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">仕組みで強制</text>
-<text x="796" y="146" font-size="12" fill="#64748b">適用範囲</text>
-<text x="796" y="168" font-size="15" font-weight="700" fill="#2d9a4e">すべてのPR・コミット</text>
-<text x="796" y="198" font-size="12" fill="#64748b">書くこと</text>
-<text x="796" y="220" font-size="15" font-weight="700" fill="#1a1a2e">lint・生成物・型のチェック</text>
-<text x="796" y="250" font-size="12" fill="#64748b">ツールでの例</text>
-<text x="796" y="272" font-size="13" fill="#1a1a2e">CI・pre-commit・フック</text>
-</svg>
-
-- 長いルールは **手順書へ**。ただし手順書は依頼と関係ないと読まれないので、画面作りでも守る禁止事項は **指示ファイルに残す**
-- PJ運用：yamlを触る作業では手順書を **明示的に呼ぶ**（例：`/openapi-yaml`）。呼び忘れは **lint・CI で止める**
-
----
-
-<!-- _class: appendix -->
-
-## 例：常に読む指示ファイルと、yaml作成の手順書
-
-<div class="cols">
-
-<div>
-
-**常に読む指示ファイル（例：`AGENTS.md`）**
-
-```markdown
-## API
-- API 仕様の正は openapi.yaml。fetch や型を
-  手書きせず、生成された hooks を使う
-- src/api/generated/ は直接編集しない
-- openapi.yaml を書く・直すときは、
-  手順書 openapi-yaml を使う
-```
-
-<span class="small-note">数行だけ。画面作りでも効いてほしいことに絞る</span>
-
-</div>
-
-<div>
-
-**手順書（例：スキル形式 `openapi-yaml/SKILL.md`）**
-
-```markdown
----
-name: openapi-yaml
-description: openapi.yaml を作成・修正する
-  とき（画面仕様から書く・lint修正・見直し）
----
-# openapi.yaml の作成・修正
-1. docs/openapi-rules.md のルールに従う
-2. npm run api:lint が通るまで直す
-3. npx orval → npx tsc --noEmit で確認
-4. 人に見てほしい点を PR に書く
-```
-
-<span class="small-note">置き場所や呼び方はツールによる。Orval公式の Agent Skill もこの形式で配布されている（`npx skills add orval-labs/orval`）</span>
-
-</div>
-
-</div>
-
----
-
-<!-- _class: appendix -->
-
-## CIへの組み込み（フローチャート）
-
-<svg class="flow" viewBox="0 0 1120 432" xmlns="http://www.w3.org/2000/svg" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">
-<defs><marker id="Ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="Cb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker><marker id="Co" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e85d04"/></marker><marker id="Cr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs>
-<rect x="0" y="120" width="90" height="80" rx="40" fill="#fff" stroke="#475569" stroke-width="2"/>
-<text x="45" y="156" font-size="14" font-weight="700" fill="#1a1a2e" text-anchor="middle">PR作成</text>
-<text x="45" y="176" font-size="12" fill="#64748b" text-anchor="middle">push</text>
-<line x1="90" y1="160" x2="110" y2="160" stroke="#475569" stroke-width="2" marker-end="url(#Ca)"/>
-<rect x="114" y="120" width="128" height="80" rx="10" fill="#fff" stroke="#2d9a4e" stroke-width="2"/>
-<text x="178" y="154" font-size="14" font-weight="700" fill="#1a1a2e" text-anchor="middle">① 規約チェック</text>
-<text x="178" y="178" font-size="12" fill="#64748b" text-anchor="middle" font-family="monospace">redocly lint</text>
-<line x1="242" y1="160" x2="262" y2="160" stroke="#475569" stroke-width="2" marker-end="url(#Ca)"/>
-<line x1="178" y1="200" x2="178" y2="374" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#Cr)"/>
-<rect x="266" y="120" width="128" height="80" rx="10" fill="#fff" stroke="#2d9a4e" stroke-width="2"/>
-<text x="330" y="154" font-size="14" font-weight="700" fill="#1a1a2e" text-anchor="middle">② 破壊的変更</text>
-<text x="330" y="178" font-size="12" fill="#64748b" text-anchor="middle" font-family="monospace">oasdiff</text>
-<line x1="394" y1="160" x2="414" y2="160" stroke="#475569" stroke-width="2" marker-end="url(#Ca)"/>
-<rect x="418" y="120" width="128" height="80" rx="10" fill="#fff" stroke="#2d9a4e" stroke-width="2"/>
-<text x="482" y="154" font-size="14" font-weight="700" fill="#1a1a2e" text-anchor="middle">③ 生成物チェック</text>
-<text x="482" y="178" font-size="12" fill="#64748b" text-anchor="middle" font-family="monospace">orval --outdated</text>
-<line x1="546" y1="160" x2="566" y2="160" stroke="#475569" stroke-width="2" marker-end="url(#Ca)"/>
-<line x1="482" y1="200" x2="482" y2="374" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#Cr)"/>
-<rect x="570" y="120" width="128" height="80" rx="10" fill="#fff" stroke="#2d9a4e" stroke-width="2"/>
-<text x="634" y="154" font-size="14" font-weight="700" fill="#1a1a2e" text-anchor="middle">④ 型チェック</text>
-<text x="634" y="178" font-size="12" fill="#64748b" text-anchor="middle" font-family="monospace">tsc --noEmit</text>
-<line x1="698" y1="160" x2="718" y2="160" stroke="#475569" stroke-width="2" marker-end="url(#Ca)"/>
-<line x1="634" y1="200" x2="634" y2="374" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#Cr)"/>
-<rect x="722" y="120" width="128" height="80" rx="10" fill="#fff" stroke="#2d9a4e" stroke-width="2"/>
-<text x="786" y="154" font-size="14" font-weight="700" fill="#1a1a2e" text-anchor="middle">⑤ テスト</text>
-<text x="786" y="178" font-size="12" fill="#64748b" text-anchor="middle" font-family="monospace">npm test（MSW）</text>
-<line x1="850" y1="160" x2="870" y2="160" stroke="#475569" stroke-width="2" marker-end="url(#Ca)"/>
-<line x1="786" y1="200" x2="786" y2="374" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#Cr)"/>
-<rect x="874" y="120" width="128" height="80" rx="10" fill="#fff4e6" stroke="#e85d04" stroke-width="2"/>
-<text x="938" y="154" font-size="14" font-weight="700" fill="#1a1a2e" text-anchor="middle">⑥ 人のレビュー</text>
-<text x="938" y="178" font-size="12" fill="#64748b" text-anchor="middle" font-family="monospace">CODEOWNERS</text>
-<line x1="1002" y1="160" x2="1022" y2="160" stroke="#475569" stroke-width="2" marker-end="url(#Ca)"/>
-<line x1="938" y1="200" x2="938" y2="374" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#Cr)"/>
-<rect x="1026" y="120" width="90" height="80" rx="40" fill="#0066cc"/>
-<text x="1071" y="166" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">マージ</text>
-<path d="M118 104 V96 H390 V104" fill="none" stroke="#0066cc" stroke-width="2"/>
-<text x="254" y="86" font-size="13" font-weight="700" fill="#0066cc" text-anchor="middle">openapi.yaml を変えた PR だけ</text>
-<path d="M422 104 V96 H846 V104" fill="none" stroke="#2d9a4e" stroke-width="2"/>
-<text x="634" y="86" font-size="13" font-weight="700" fill="#2d9a4e" text-anchor="middle">すべての PR</text>
-<text x="938" y="100" font-size="13" font-weight="700" fill="#e85d04" text-anchor="middle">人</text>
-<line x1="330" y1="200" x2="330" y2="236" stroke="#475569" stroke-width="2" marker-end="url(#Ca)"/>
-<path d="M330 240 L392 270 L330 300 L268 270 Z" fill="#fff" stroke="#475569" stroke-width="2"/>
-<text x="330" y="275" font-size="12.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">破壊的変更？</text>
-<path d="M392 270 H938 V204" fill="none" stroke="#e85d04" stroke-width="2" marker-end="url(#Co)"/>
-<rect x="468" y="280" width="440" height="24" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="688" y="297" font-size="13" font-weight="700" fill="#e85d04" text-anchor="middle">あり：PRに警告を出し、⑥で yaml オーナーの承認を必須に</text>
-<text x="250" y="320" font-size="12" fill="#64748b" text-anchor="middle">なし：そのまま次へ</text>
-<rect x="0" y="378" width="1116" height="52" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
-<text x="140" y="410" font-size="14.5" font-weight="700" fill="#c0392b">✗ 失敗・差し戻し</text>
-<text x="290" y="410" font-size="14" fill="#1a1a2e">CIのログやレビューコメントを AI に渡して修正 → 再 push（手順は手順書に書いておく）</text>
-<line x1="45" y1="378" x2="45" y2="204" stroke="#c0392b" stroke-width="2" marker-end="url(#Cr)"/>
-</svg>
-
----
-
-<!-- _class: appendix -->
-
-## CIの設定例①：yamlを変えたPR（①規約・②破壊的変更）
-
-```yaml
-# .github/workflows/api-spec.yml
-on:
-  pull_request:
-    paths: [openapi.yaml, redocly.yaml]   # yaml を変えた PR だけ動く
-jobs:
-  spec:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: git fetch --depth=1 origin ${{ github.base_ref }}
-      - run: npm ci
-      - run: npx redocly lint openapi.yaml                 # ① 規約チェック
-      - uses: oasdiff/oasdiff-action/breaking@v0            # ② 破壊的変更チェック
-        with:
-          base: 'origin/${{ github.base_ref }}:openapi.yaml'   # main の yaml と比べる
-          revision: 'HEAD:openapi.yaml'
-          github-token: ${{ github.token }}              # 結果を PR にコメント
-```
-
-<span class="small-note">②は `fail-on` を付けなければ止めずに警告だけ出す。止めたいときは `fail-on: ERR`</span>
-
----
-
-<!-- _class: appendix -->
-
-## CIの設定例②：すべてのPR（③〜⑤）と人のレビュー（⑥）
-
-<div class="cols">
-
-<div>
-
-```yaml
-# .github/workflows/app.yml
-on: pull_request
-jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: npm ci
-      - run: npx orval --outdated  # ③
-      - run: npx tsc --noEmit      # ④
-      - run: npm test              # ⑤
-```
-
-</div>
-
-<div>
-
-```
-# .github/CODEOWNERS
-/openapi.yaml  @api-owners
-```
-
-- **③** 生成物が yaml と合っているか（再生成漏れ・手編集を検出）
-- **⑥** yaml を変えた PR は、`@api-owners` の承認が必須になる
-- ブランチ保護で「①〜⑤の成功」と「CODEOWNERS の承認」をマージ条件にする
-
-</div>
-
-</div>
-
----
-
-<!-- _class: appendix -->
-
-## 業務ロジックは「ラッパー」に書く
-
-```typescript
-// src/api/generated/todos/todos.ts（自動生成 — 触らない）
-export function useListTodos() { … }
-
-// src/hooks/useOpenTodos.ts（手書き — ビジネスロジックはここ）
-import { useListTodos } from '@/api/generated/todos/todos';
-
-export const useOpenTodos = () => {
-  const query = useListTodos();
-  const todos = query.data?.status === 200 ? query.data.data : [];
-  return {
-    ...query,
-    openTodos: todos.filter((t) => !t.done),   // 未完了だけに絞る
-  };
-};
-```
-
-<br>
-
-<div class="box">
-
-**ルール：** 自動生成ファイルは **絶対に手編集しない**。再生成で上書きされる。カスタムロジックはラッパーに書く。
-
-</div>
-
----
-
-<!-- _class: appendix -->
-
-## よく使う設定・オプション
-
-| やりたいこと | 設定 |
-|---|---|
-| **axios を使いたい** | `output.httpClient: 'axios'` |
-| **自作の通信関数を差し込みたい** | `output.override.mutator: { path, name }` |
-| **実 API の URL を付けたい** | `output.baseUrl: 'https://api.example.com'` |
-| **一部のタグだけ生成したい** | `input.filters: { tags: ['todos'] }` |
-| **生成後にフォーマットしたい** | `output.formatter: 'prettier'` |
-| **古い生成物を消してから生成** | `orval --clean` |
-| **TanStack Query v5 向けに確実に生成** | `output.override.query.version: 5` |
-| **Fetch版でエラーレスポンスを例外にしたい** | `output.override.fetch.forceSuccessResponse: true` |
-| **Fetch版で `data.data` を `data` にしたい** | `output.override.fetch.includeHttpResponseReturnType: false` |
-| **レスポンスを実行時にも検証したい** | `schemas: { type: 'zod' }` ＋ `override.fetch.runtimeValidation: true` |
+## ハマりどころ・類似ツールの紹介（配布資料）
 
 ---
 
