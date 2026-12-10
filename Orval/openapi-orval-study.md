@@ -246,6 +246,36 @@ style: |
     margin: 0.3em 0 0.4em;
   }
 
+  .stepnav {
+    position: absolute;
+    top: 24px;
+    right: 70px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .stepnav span {
+    padding: 3px 14px;
+    border-radius: 999px;
+    background: #eef2f7;
+    color: #94a3b8;
+  }
+  .stepnav span.on {
+    background: #0066cc;
+    color: #fff;
+  }
+  .stepnav span.arr {
+    background: none;
+    padding: 0;
+    color: #cbd5e1;
+  }
+  .lead {
+    font-size: 21px;
+    margin: -0.3em 0 0.7em;
+  }
+
   .small-note {
     font-size: 0.8em;
     color: var(--color-muted);
@@ -763,19 +793,15 @@ export default defineConfig({
 | `client` | 生成するコードの種類（hooksを作るか等） | **`axios-functions`**（axiosを使う関数だけ） |
 | `httpClient` | hooksの中で使う通信の実装 | **`fetch`** |
 
-**指定できる値**（v8.52.0）
+**主な指定値**
 
-<div class="compact">
+- `client`
+  - **hooks を作る**：`react-query`（TanStack Query）・`swr` など
+  - **通信関数だけ**：`fetch`・`axios`
+  - **検証スキーマ**：`zod`
+- `httpClient`：`fetch`（既定）・`axios`
 
-| 設定 | 種類 | 値 |
-|---|---|---|
-| `client` | **hooks**（データ取得ライブラリと連携） | `react-query`（TanStack Query）・`swr`・`vue-query`・`svelte-query`・`solid-query`・`angular-query`・`pinia-colada` |
-| | **通信関数だけ** | `fetch`・`axios`・`axios-functions` |
-| | **検証スキーマ** | `zod`・`valibot`・`effect` |
-| | **その他** | `angular`・`solid-start`（フレームワーク向け）／`hono`（サーバー）／`mcp`（MCPサーバー） |
-| `httpClient` | hooks の中の通信 | `fetch`（既定）・`axios`・`angular` |
-
-</div>
+<span class="small-note">※ ほかにも Vue・Angular 向けやサーバー向けの値がある（公式ドキュメント参照）</span>
 
 <div class="warning-box">
 
@@ -1498,11 +1524,55 @@ AIとOrvalの特性を踏まえて、PJに組み込む
 <text x="628" y="454" font-size="14" font-weight="700" fill="#e85d04" text-anchor="middle">仕様変更は必ず yaml から：直す → lint → 再生成 → 型エラーを潰す</text>
 </svg>
 
-<span class="small-note">①はこのあと、②は4章で説明済み。③〜⑥を AI・機械・人で分担して回し、レビューの指摘は①に戻してルールを育てる</span>
+<span class="small-note">②は4章で説明済み。この章では、AIが関わる③に組み込む仕組みを見ていく（次のスライド）</span>
 
 ---
 
-## ① yaml作成ルール：決めておくべき項目
+## AIの「揺れ」を抑える 3つの仕組み
+
+<p class="lead">AIは足りない情報を推論で補うので、出力が <strong>揺れる</strong>。フローの <strong>③ AIが yaml を作る</strong> ところに、次の3つを組み込む</p>
+
+<svg class="flow" viewBox="0 0 1120 330" xmlns="http://www.w3.org/2000/svg" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">
+<defs><marker id="Ra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="Ro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e85d04"/></marker></defs>
+<rect x="20" y="40" width="300" height="190" rx="12" fill="#eff6ff" stroke="#0066cc" stroke-width="2"/>
+<rect x="20" y="40" width="300" height="52" rx="12" fill="#0066cc"/>
+<rect x="20" y="70" width="300" height="22" fill="#0066cc"/>
+<text x="170" y="75" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">決める</text>
+<text x="170" y="128" font-size="17" font-weight="700" fill="#1a1a2e" text-anchor="middle">yaml作成ルール</text>
+<text x="170" y="164" font-size="15" fill="#334155" text-anchor="middle">AIが推論で補う余地を</text>
+<text x="170" y="188" font-size="15" fill="#334155" text-anchor="middle">先に減らしておく</text>
+<text x="170" y="216" font-size="13" fill="#64748b" text-anchor="middle">フロー①</text>
+<rect x="410" y="40" width="300" height="190" rx="12" fill="#f0fdf4" stroke="#2d9a4e" stroke-width="2"/>
+<rect x="410" y="40" width="300" height="52" rx="12" fill="#2d9a4e"/>
+<rect x="410" y="70" width="300" height="22" fill="#2d9a4e"/>
+<text x="560" y="75" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">確かめる</text>
+<text x="560" y="128" font-size="17" font-weight="700" fill="#1a1a2e" text-anchor="middle">lint → テスト → 人のレビュー</text>
+<text x="560" y="164" font-size="15" fill="#334155" text-anchor="middle">それでも仕様とずれたものを</text>
+<text x="560" y="188" font-size="15" fill="#334155" text-anchor="middle">マージ前に止める</text>
+<text x="560" y="216" font-size="13" fill="#64748b" text-anchor="middle">フロー③⑥</text>
+<rect x="800" y="40" width="300" height="190" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<rect x="800" y="40" width="300" height="52" rx="12" fill="#7c3aed"/>
+<rect x="800" y="70" width="300" height="22" fill="#7c3aed"/>
+<text x="950" y="75" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">育てる</text>
+<text x="950" y="128" font-size="17" font-weight="700" fill="#1a1a2e" text-anchor="middle">指摘をルールに戻す</text>
+<text x="950" y="164" font-size="15" fill="#334155" text-anchor="middle">同じずれを、次の生成から</text>
+<text x="950" y="188" font-size="15" fill="#334155" text-anchor="middle">起こさないようにする</text>
+<text x="950" y="216" font-size="13" fill="#64748b" text-anchor="middle">フロー①へ戻す</text>
+<line x1="326" y1="135" x2="404" y2="135" stroke="#475569" stroke-width="2.5" marker-end="url(#Ra)"/>
+<line x1="716" y1="135" x2="794" y2="135" stroke="#475569" stroke-width="2.5" marker-end="url(#Ra)"/>
+<path d="M950,236 L950,280 L170,280 L170,240" fill="none" stroke="#e85d04" stroke-width="2.5" marker-end="url(#Ro)"/>
+<text x="560" y="304" font-size="15" font-weight="700" fill="#e85d04" text-anchor="middle">レビューの指摘でルールを更新し、次の生成に効かせる</text>
+</svg>
+
+<span class="small-note">このあと順に見ていく：決める（p.50）→ 確かめる（p.51・52）→ 育てる（p.53）</span>
+
+---
+
+## 決める：yaml作成ルールで決めておく項目
+
+<div class="stepnav"><span class="on">決める</span><span class="arr">▶</span><span>確かめる</span><span class="arr">▶</span><span>育てる</span></div>
+
+<p class="lead">AIは足りない情報を推論で補う。<strong>決めていないところほど揺れる</strong> ので、先にルールとして決めておく（フロー①）</p>
 
 | # | 分類 | 決めておくこと | 例 |
 |---|---|---|---|
@@ -1515,104 +1585,18 @@ AIとOrvalの特性を踏まえて、PJに組み込む
 
 <div class="box">
 
-**置き場所：** `docs/openapi-rules.md`（人とAIが読む）＋ `redocly.yaml`（機械で見られる部分を lint に）。AIには手順書から参照させる
+**置き場所：** `docs/openapi-rules.md`（人とAIが読む）＋ `redocly.yaml`（機械で見られる部分を lint に）。AIには手順書から参照させる（AIへの渡し方は Appendix）
 **ルールの具体例** は Appendix「yaml作成ルールの例」を参照
 
 </div>
 
 ---
 
-## AIへの渡し方：3つの置き場所を使い分ける
+## 確かめる ①：機械で見られるルールは lint で止める
 
-<svg class="flow" viewBox="0 0 1120 308" xmlns="http://www.w3.org/2000/svg" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">
-<defs><marker id="Pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="Pb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker><marker id="Po" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e85d04"/></marker></defs>
-<rect x="0" y="0" width="740" height="306" rx="14" fill="#f1f5f9"/>
-<text x="20" y="32" font-size="17" font-weight="700" fill="#1a1a2e">AIに守らせる（指示）</text>
-<text x="20" y="56" font-size="13" fill="#64748b">AIが読んで従う。読まれなかったり、守られなかったりすることもある</text>
-<rect x="20" y="72" width="340" height="218" rx="12" fill="#fff" stroke="#0066cc" stroke-width="2"/>
-<path d="M20 84 a12 12 0 0 1 12 -12 h316 a12 12 0 0 1 12 12 v34 h-340 z" fill="#0066cc"/>
-<text x="190.0" y="102" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">常に読む指示ファイル</text>
-<text x="36" y="146" font-size="12" fill="#64748b">適用範囲</text>
-<text x="36" y="168" font-size="15" font-weight="700" fill="#0066cc">すべての作業（毎回読まれる）</text>
-<text x="36" y="198" font-size="12" fill="#64748b">書くこと</text>
-<text x="36" y="220" font-size="15" font-weight="700" fill="#1a1a2e">最小限の禁止事項（数行）</text>
-<text x="36" y="250" font-size="12" fill="#64748b">ツールでの例</text>
-<text x="36" y="272" font-size="13" fill="#1a1a2e">AGENTS.md・CLAUDE.md・copilot-instructions.md</text>
-<rect x="380" y="72" width="340" height="218" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
-<path d="M380 84 a12 12 0 0 1 12 -12 h316 a12 12 0 0 1 12 12 v34 h-340 z" fill="#7c3aed"/>
-<text x="550.0" y="102" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">必要なときに読む手順書</text>
-<text x="396" y="146" font-size="12" fill="#64748b">適用範囲</text>
-<text x="396" y="168" font-size="15" font-weight="700" fill="#7c3aed">yamlを触る作業だけ（呼んだとき）</text>
-<text x="396" y="198" font-size="12" fill="#64748b">書くこと</text>
-<text x="396" y="220" font-size="15" font-weight="700" fill="#1a1a2e">yaml作成・修正の手順とルール</text>
-<text x="396" y="250" font-size="12" fill="#64748b">ツールでの例</text>
-<text x="396" y="272" font-size="13" fill="#1a1a2e">スキル・カスタムコマンド・プロンプトファイル</text>
-<rect x="760" y="0" width="360" height="306" rx="14" fill="#e8f5ec"/>
-<text x="780" y="32" font-size="17" font-weight="700" fill="#1a1a2e">仕組みで守る（強制）</text>
-<text x="780" y="56" font-size="13" fill="#64748b">AIの判断に関係なく、必ず実行される</text>
-<rect x="780" y="72" width="320" height="218" rx="12" fill="#fff" stroke="#2d9a4e" stroke-width="2"/>
-<path d="M780 84 a12 12 0 0 1 12 -12 h296 a12 12 0 0 1 12 12 v34 h-320 z" fill="#2d9a4e"/>
-<text x="940.0" y="102" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">仕組みで強制</text>
-<text x="796" y="146" font-size="12" fill="#64748b">適用範囲</text>
-<text x="796" y="168" font-size="15" font-weight="700" fill="#2d9a4e">すべてのPR・コミット</text>
-<text x="796" y="198" font-size="12" fill="#64748b">書くこと</text>
-<text x="796" y="220" font-size="15" font-weight="700" fill="#1a1a2e">lint・生成物・型のチェック</text>
-<text x="796" y="250" font-size="12" fill="#64748b">ツールでの例</text>
-<text x="796" y="272" font-size="13" fill="#1a1a2e">CI・pre-commit・フック</text>
-</svg>
+<div class="stepnav"><span>決める</span><span class="arr">▶</span><span class="on">確かめる</span><span class="arr">▶</span><span>育てる</span></div>
 
-- 長いルールは **手順書へ**。ただし手順書は依頼と関係ないと読まれないので、画面作りでも守る禁止事項は **指示ファイルに残す**
-- PJ運用：yamlを触る作業では手順書を **明示的に呼ぶ**（例：`/openapi-yaml`）。呼び忘れは **lint・CI で止める**
-
----
-
-## 例：常に読む指示ファイルと、yaml作成の手順書
-
-<div class="cols">
-
-<div>
-
-**常に読む指示ファイル（例：`AGENTS.md`）**
-
-```markdown
-## API
-- API 仕様の正は openapi.yaml。fetch や型を
-  手書きせず、生成された hooks を使う
-- src/api/generated/ は直接編集しない
-- openapi.yaml を書く・直すときは、
-  手順書 openapi-yaml を使う
-```
-
-<span class="small-note">数行だけ。画面作りでも効いてほしいことに絞る</span>
-
-</div>
-
-<div>
-
-**手順書（例：スキル形式 `openapi-yaml/SKILL.md`）**
-
-```markdown
----
-name: openapi-yaml
-description: openapi.yaml を作成・修正する
-  とき（画面仕様から書く・lint修正・見直し）
----
-# openapi.yaml の作成・修正
-1. docs/openapi-rules.md のルールに従う
-2. npm run api:lint が通るまで直す
-3. npx orval → npx tsc --noEmit で確認
-4. 人に見てほしい点を PR に書く
-```
-
-<span class="small-note">置き場所や呼び方はツールによる。Orval公式の Agent Skill もこの形式で配布されている（`npx skills add orval-labs/orval`）</span>
-
-</div>
-
-</div>
-
----
-
-## ルールを「lint」に落とす：`redocly.yaml`
+<p class="lead">ルールを渡しても、AIが守るとは限らない。機械で見られる部分は <strong>lint（<code>redocly.yaml</code>）</strong> にして、違反を必ず止める</p>
 
 <div class="cols">
 
@@ -1653,12 +1637,16 @@ rules:
 
 ---
 
-## AI生成物のチェック設計：誰が・何を・いつ見るか
+## 確かめる ②：lint の外も含めて、誰が・何を・いつ見るか
+
+<div class="stepnav"><span>決める</span><span class="arr">▶</span><span class="on">確かめる</span><span class="arr">▶</span><span>育てる</span></div>
+
+<p class="lead">lint が見るのは <strong>書き方</strong> だけ。<strong>動き</strong> はテストで、<strong>業務として正しいか</strong> は人が見る</p>
 
 | 段階 | 担当 | 何を確かめるか | 道具 |
 |---|---|---|---|
 | <strong style="white-space:nowrap">1. 書いた直後</strong> | AI自身 | lint・型チェックを自分で実行して直す | yaml作成の手順書 |
-| <strong style="white-space:nowrap">2. 規約チェック</strong> | 機械 | 命名・4xx・説明の書き漏れなど、ルール違反 | Redocly lint |
+| <strong style="white-space:nowrap">2. 規約チェック</strong> | 機械 | 命名・4xx・説明の書き漏れなど、ルール違反 | Redocly lint（前のスライド） |
 | <strong style="white-space:nowrap">3. テスト</strong> | 機械 | 生成された MSW モック（偽のAPI）を使って、**画面が期待どおりに動くか** | Vitest・React Testing Library（＋MSW） |
 | <strong style="white-space:nowrap">4. 人のレビュー</strong> | <span style="white-space:nowrap">yamlのオーナー</span> | **業務として正しいか**（画面仕様との一致・業務用語・エラーケースなど） | レビュー観点のチェックリスト |
 
@@ -1668,18 +1656,21 @@ rules:
 
 ---
 
-## レビューの指摘をルールに戻す：SSoTの改善ループ
+## 育てる：レビューの指摘をルールに戻す（SSoTの改善ループ）
+
+<div class="stepnav"><span>決める</span><span class="arr">▶</span><span>確かめる</span><span class="arr">▶</span><span class="on">育てる</span></div>
+
+<p class="lead">指摘を直して終わりにすると、AIは次も同じずれを生む。<strong>ルールに戻して、次の生成から防ぐ</strong></p>
 
 <svg class="flow" viewBox="0 0 1120 335" xmlns="http://www.w3.org/2000/svg" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">
 <defs><marker id="La" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="Lb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker><marker id="Lo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e85d04"/></marker></defs>
 <rect x="0" y="20" width="240" height="110" rx="12" fill="#0066cc"/>
 <text x="120" y="58" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">① ルール（SSoT）</text>
-<text x="120" y="84" font-size="13" fill="#dbeafe" text-anchor="middle">ルール文書・lint 設定</text>
-<text x="120" y="104" font-size="13" fill="#dbeafe" text-anchor="middle">手順書</text>
+<text x="120" y="92" font-size="13" fill="#dbeafe" text-anchor="middle">ルール文書・lint 設定</text>
 <line x1="240" y1="75" x2="289" y2="75" stroke="#475569" stroke-width="2.5" marker-end="url(#La)"/>
 <rect x="293" y="20" width="240" height="110" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
 <text x="413" y="64" font-size="18" font-weight="700" fill="#7c3aed" text-anchor="middle">AIが書く</text>
-<text x="413" y="92" font-size="13" fill="#1a1a2e" text-anchor="middle">手順書とルールに沿って</text>
+<text x="413" y="92" font-size="13" fill="#1a1a2e" text-anchor="middle">ルールに沿って</text>
 <line x1="533" y1="75" x2="582" y2="75" stroke="#475569" stroke-width="2.5" marker-end="url(#La)"/>
 <rect x="586" y="20" width="240" height="110" rx="12" fill="#fff" stroke="#2d9a4e" stroke-width="2"/>
 <text x="706" y="64" font-size="18" font-weight="700" fill="#2d9a4e" text-anchor="middle">機械のチェック</text>
@@ -1691,18 +1682,14 @@ rules:
 <path d="M999 130 V200 H120 V136" fill="none" stroke="#e85d04" stroke-width="3" marker-end="url(#Lo)"/>
 <rect x="400" y="187" width="320" height="26" rx="4" fill="#fff"/>
 <text x="560" y="206" font-size="15" font-weight="700" fill="#e85d04" text-anchor="middle">指摘を分類して、ルールに戻す</text>
-<rect x="150" y="232" width="270" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-<text x="166" y="262" font-size="15" font-weight="700" fill="#1a1a2e">機械で見られる指摘</text>
-<text x="166" y="286" font-size="13" fill="#64748b">例：命名・書き漏れ</text>
-<text x="166" y="312" font-size="14" font-weight="700" fill="#2d9a4e">→ lint のルールに追加</text>
-<rect x="440" y="232" width="270" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-<text x="456" y="262" font-size="15" font-weight="700" fill="#1a1a2e">判断の基準</text>
-<text x="456" y="286" font-size="13" fill="#64748b">例：null を許す条件・項目名</text>
-<text x="456" y="312" font-size="14" font-weight="700" fill="#0066cc">→ ルール文書に追記</text>
-<rect x="730" y="232" width="270" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-<text x="746" y="262" font-size="15" font-weight="700" fill="#1a1a2e">手順の抜け</text>
-<text x="746" y="286" font-size="13" fill="#64748b">例：確認し忘れ・順番の誤り</text>
-<text x="746" y="312" font-size="14" font-weight="700" fill="#7c3aed">→ 手順書に追記</text>
+<rect x="280" y="232" width="270" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="296" y="262" font-size="15" font-weight="700" fill="#1a1a2e">機械で見られる指摘</text>
+<text x="296" y="286" font-size="13" fill="#64748b">例：命名・書き漏れ</text>
+<text x="296" y="312" font-size="14" font-weight="700" fill="#2d9a4e">→ lint のルールに追加</text>
+<rect x="570" y="232" width="270" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="586" y="262" font-size="15" font-weight="700" fill="#1a1a2e">判断の基準</text>
+<text x="586" y="286" font-size="13" fill="#64748b">例：null を許す条件・項目名</text>
+<text x="586" y="312" font-size="14" font-weight="700" fill="#0066cc">→ ルール文書に追記</text>
 </svg>
 
 - AIが **判断に迷った・仕様どおりに実装できなかった** 箇所は、ルールに **言語化できていない** 可能性がある → ルールに足して **もう一度生成し、結果に反映されるか確かめる**
@@ -1759,7 +1746,7 @@ rules:
 2. **Orval** はそのYAMLから型・通信関数・hooks・モックを自動生成
 3. **Fetch / Axios** で戻り値とエラーの扱いが違う。Fetch版は `status` で分岐する
 4. **custom instance（mutator）** で BASE URL・認証・共通エラー処理を1か所にまとめる
-5. **AI時代** は「AIは推論で生成、Orvalは仕様どおりに変換」。yamlルール・lint・型・CI・人のレビューで正しさを担保し、レビューの指摘でルールを育てる
+5. **AI時代** は「AIは推論で生成、Orvalは仕様どおりに変換」。揺れるAIの出力は、ルールで **決めて**、lint・テスト・人で **確かめて**、指摘でルールを **育てる**
 
 ---
 
@@ -1888,6 +1875,100 @@ rules:
 <br>
 
 > `summary`・`description` は **JSDoc** になり、AIはそれを読んで呼び方を判断する。**yamlに書いた分だけ、AIの推測が減る**
+
+---
+
+<!-- _class: appendix -->
+
+## AIへの渡し方：3つの置き場所を使い分ける
+
+<svg class="flow" viewBox="0 0 1120 308" xmlns="http://www.w3.org/2000/svg" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">
+<defs><marker id="Pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="Pb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker><marker id="Po" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e85d04"/></marker></defs>
+<rect x="0" y="0" width="740" height="306" rx="14" fill="#f1f5f9"/>
+<text x="20" y="32" font-size="17" font-weight="700" fill="#1a1a2e">AIに守らせる（指示）</text>
+<text x="20" y="56" font-size="13" fill="#64748b">AIが読んで従う。読まれなかったり、守られなかったりすることもある</text>
+<rect x="20" y="72" width="340" height="218" rx="12" fill="#fff" stroke="#0066cc" stroke-width="2"/>
+<path d="M20 84 a12 12 0 0 1 12 -12 h316 a12 12 0 0 1 12 12 v34 h-340 z" fill="#0066cc"/>
+<text x="190.0" y="102" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">常に読む指示ファイル</text>
+<text x="36" y="146" font-size="12" fill="#64748b">適用範囲</text>
+<text x="36" y="168" font-size="15" font-weight="700" fill="#0066cc">すべての作業（毎回読まれる）</text>
+<text x="36" y="198" font-size="12" fill="#64748b">書くこと</text>
+<text x="36" y="220" font-size="15" font-weight="700" fill="#1a1a2e">最小限の禁止事項（数行）</text>
+<text x="36" y="250" font-size="12" fill="#64748b">ツールでの例</text>
+<text x="36" y="272" font-size="13" fill="#1a1a2e">AGENTS.md・CLAUDE.md・copilot-instructions.md</text>
+<rect x="380" y="72" width="340" height="218" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+<path d="M380 84 a12 12 0 0 1 12 -12 h316 a12 12 0 0 1 12 12 v34 h-340 z" fill="#7c3aed"/>
+<text x="550.0" y="102" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">必要なときに読む手順書</text>
+<text x="396" y="146" font-size="12" fill="#64748b">適用範囲</text>
+<text x="396" y="168" font-size="15" font-weight="700" fill="#7c3aed">yamlを触る作業だけ（呼んだとき）</text>
+<text x="396" y="198" font-size="12" fill="#64748b">書くこと</text>
+<text x="396" y="220" font-size="15" font-weight="700" fill="#1a1a2e">yaml作成・修正の手順とルール</text>
+<text x="396" y="250" font-size="12" fill="#64748b">ツールでの例</text>
+<text x="396" y="272" font-size="13" fill="#1a1a2e">スキル・カスタムコマンド・プロンプトファイル</text>
+<rect x="760" y="0" width="360" height="306" rx="14" fill="#e8f5ec"/>
+<text x="780" y="32" font-size="17" font-weight="700" fill="#1a1a2e">仕組みで守る（強制）</text>
+<text x="780" y="56" font-size="13" fill="#64748b">AIの判断に関係なく、必ず実行される</text>
+<rect x="780" y="72" width="320" height="218" rx="12" fill="#fff" stroke="#2d9a4e" stroke-width="2"/>
+<path d="M780 84 a12 12 0 0 1 12 -12 h296 a12 12 0 0 1 12 12 v34 h-320 z" fill="#2d9a4e"/>
+<text x="940.0" y="102" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">仕組みで強制</text>
+<text x="796" y="146" font-size="12" fill="#64748b">適用範囲</text>
+<text x="796" y="168" font-size="15" font-weight="700" fill="#2d9a4e">すべてのPR・コミット</text>
+<text x="796" y="198" font-size="12" fill="#64748b">書くこと</text>
+<text x="796" y="220" font-size="15" font-weight="700" fill="#1a1a2e">lint・生成物・型のチェック</text>
+<text x="796" y="250" font-size="12" fill="#64748b">ツールでの例</text>
+<text x="796" y="272" font-size="13" fill="#1a1a2e">CI・pre-commit・フック</text>
+</svg>
+
+- 長いルールは **手順書へ**。ただし手順書は依頼と関係ないと読まれないので、画面作りでも守る禁止事項は **指示ファイルに残す**
+- PJ運用：yamlを触る作業では手順書を **明示的に呼ぶ**（例：`/openapi-yaml`）。呼び忘れは **lint・CI で止める**
+
+---
+
+<!-- _class: appendix -->
+
+## 例：常に読む指示ファイルと、yaml作成の手順書
+
+<div class="cols">
+
+<div>
+
+**常に読む指示ファイル（例：`AGENTS.md`）**
+
+```markdown
+## API
+- API 仕様の正は openapi.yaml。fetch や型を
+  手書きせず、生成された hooks を使う
+- src/api/generated/ は直接編集しない
+- openapi.yaml を書く・直すときは、
+  手順書 openapi-yaml を使う
+```
+
+<span class="small-note">数行だけ。画面作りでも効いてほしいことに絞る</span>
+
+</div>
+
+<div>
+
+**手順書（例：スキル形式 `openapi-yaml/SKILL.md`）**
+
+```markdown
+---
+name: openapi-yaml
+description: openapi.yaml を作成・修正する
+  とき（画面仕様から書く・lint修正・見直し）
+---
+# openapi.yaml の作成・修正
+1. docs/openapi-rules.md のルールに従う
+2. npm run api:lint が通るまで直す
+3. npx orval → npx tsc --noEmit で確認
+4. 人に見てほしい点を PR に書く
+```
+
+<span class="small-note">置き場所や呼び方はツールによる。Orval公式の Agent Skill もこの形式で配布されている（`npx skills add orval-labs/orval`）</span>
+
+</div>
+
+</div>
 
 ---
 
