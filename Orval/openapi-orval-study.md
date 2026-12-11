@@ -365,7 +365,7 @@ style: |
 3. **FetchとAxiosで生成結果はどう違う？**
 4. **Axios custom instance** — BASE URL・共通エラー処理の入れ方
 5. **AI時代のOrval活用** — AIとOrvalの役割分担と、PJへの組み込み
-6. **まとめ** — 今日のポイントとデモの流れ
+6. **まとめ** — 今日のポイント
 7. **（Appendix）ハマりどころ・類似ツール**（配布資料）
 
 <br>
@@ -1704,7 +1704,7 @@ rules:
 
 # 6. まとめ
 
-今日のポイントとデモの流れ
+今日のポイント
 
 ---
 
@@ -1718,37 +1718,9 @@ rules:
 
 ---
 
-## デモの前提と流れ
-
-**前提：どんな構成で作っているか**
-
-- 題材は講義と同じ **Todo**（一覧・追加・完了の切り替え・削除）
-- `openapi.yaml` は **用意済み**（yaml作成ルールに沿って作成）
-- 画面は React ＋ TanStack Query ＋ Zod。通信は **Axios ＋ custom instance**（4章の形）
-- バックエンドは無し。Orval が生成した **MSW のモック** で動かす
-
-**流れ**
-
-<svg class="flow" viewBox="-2 -2 1124 166" xmlns="http://www.w3.org/2000/svg" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">
-<defs><marker id="Da" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
-<rect x="0" y="8" width="196" height="150" rx="12" fill="#fff" stroke="#0066cc" stroke-width="2"/><circle cx="28" cy="36" r="15" fill="#0066cc"/><text x="28" y="42" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">1</text><text x="112" y="42" font-size="17" font-weight="700" fill="#0066cc" text-anchor="middle">Orvalを実行</text><text x="98" y="84" font-size="14" fill="#1a1a2e" text-anchor="middle">yaml から</text><text x="98" y="106" font-size="14" fill="#1a1a2e" text-anchor="middle">1コマンドで生成</text><rect x="58" y="124" width="80" height="24" rx="12" fill="#fff4e6" stroke="#e85d04" stroke-width="1.2"/><text x="98" y="141" font-size="13" font-weight="700" fill="#e85d04" text-anchor="middle">講義 2章</text>
-<rect x="231" y="8" width="196" height="150" rx="12" fill="#fff" stroke="#0066cc" stroke-width="2"/><circle cx="259" cy="36" r="15" fill="#0066cc"/><text x="259" y="42" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">2</text><text x="343" y="42" font-size="17" font-weight="700" fill="#0066cc" text-anchor="middle">生成物を見る</text><text x="329" y="84" font-size="14" fill="#1a1a2e" text-anchor="middle">型・通信関数・hooks</text><text x="329" y="106" font-size="14" fill="#1a1a2e" text-anchor="middle">Zod・モック</text><rect x="289" y="124" width="80" height="24" rx="12" fill="#fff4e6" stroke="#e85d04" stroke-width="1.2"/><text x="329" y="141" font-size="13" font-weight="700" fill="#e85d04" text-anchor="middle">講義 2章</text>
-<rect x="462" y="8" width="196" height="150" rx="12" fill="#fff" stroke="#0066cc" stroke-width="2"/><circle cx="490" cy="36" r="15" fill="#0066cc"/><text x="490" y="42" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">3</text><text x="574" y="42" font-size="17" font-weight="700" fill="#0066cc" text-anchor="middle">画面に組み込む</text><text x="560" y="84" font-size="14" fill="#1a1a2e" text-anchor="middle">完成したコードで</text><text x="560" y="106" font-size="14" fill="#1a1a2e" text-anchor="middle">使い方を説明</text><rect x="520" y="124" width="80" height="24" rx="12" fill="#fff4e6" stroke="#e85d04" stroke-width="1.2"/><text x="560" y="141" font-size="13" font-weight="700" fill="#e85d04" text-anchor="middle">講義 3・4章</text>
-<rect x="693" y="8" width="196" height="150" rx="12" fill="#fff" stroke="#0066cc" stroke-width="2"/><circle cx="721" cy="36" r="15" fill="#0066cc"/><text x="721" y="42" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">4</text><text x="805" y="42" font-size="17" font-weight="700" fill="#0066cc" text-anchor="middle">モックで動かす</text><text x="791" y="84" font-size="14" fill="#1a1a2e" text-anchor="middle">トークンの付与</text><text x="791" y="106" font-size="14" fill="#1a1a2e" text-anchor="middle">401でログイン画面へ</text><rect x="751" y="124" width="80" height="24" rx="12" fill="#fff4e6" stroke="#e85d04" stroke-width="1.2"/><text x="791" y="141" font-size="13" font-weight="700" fill="#e85d04" text-anchor="middle">講義 4章</text>
-<rect x="924" y="8" width="196" height="150" rx="12" fill="#fff" stroke="#0066cc" stroke-width="2"/><circle cx="952" cy="36" r="15" fill="#0066cc"/><text x="952" y="42" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">5</text><text x="1036" y="42" font-size="17" font-weight="700" fill="#0066cc" text-anchor="middle">lintで確かめる</text><text x="1022" y="84" font-size="14" fill="#1a1a2e" text-anchor="middle">yaml のルール違反を</text><text x="1022" y="106" font-size="14" fill="#1a1a2e" text-anchor="middle">見つける</text><rect x="982" y="124" width="80" height="24" rx="12" fill="#fff4e6" stroke="#e85d04" stroke-width="1.2"/><text x="1022" y="141" font-size="13" font-weight="700" fill="#e85d04" text-anchor="middle">講義 5章</text>
-<line x1="199" y1="83" x2="225" y2="83" stroke="#475569" stroke-width="2.5" marker-end="url(#Da)"/>
-<line x1="430" y1="83" x2="456" y2="83" stroke="#475569" stroke-width="2.5" marker-end="url(#Da)"/>
-<line x1="661" y1="83" x2="687" y2="83" stroke="#475569" stroke-width="2.5" marker-end="url(#Da)"/>
-<line x1="892" y1="83" x2="918" y2="83" stroke="#475569" stroke-width="2.5" marker-end="url(#Da)"/>
-</svg>
-
----
-
 <!-- _class: cover -->
 
-# このあとはデモです
-
-## Orval を実際に動かしてみます
+# ご清聴ありがとうございました
 
 <br>
 
