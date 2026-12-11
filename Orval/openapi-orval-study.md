@@ -1068,7 +1068,7 @@ export const getTodo = (todoId: number, options?: AxiosRequestConfig)
 
 - Axios の **`axios.get`** を使う
 - 戻り値は **`AxiosResponse<Todo>`**（Axiosのレスポンスそのもの）→ これも `data.data.title`
-- `import axios from 'axios'` ＝ **アプリ全体で共有のaxios**（何も設定していない標準のaxios）をそのまま使っている
+- `axios.get` の `axios` ＝ **リクエストを送るオブジェクト（インスタンス）**。何も設定されていない
   → BASE URL や認証ヘッダーをどう設定する？ → **次の章（custom instance）**
 
 ---
@@ -1216,23 +1216,26 @@ BASE URL・認証・共通エラー処理を1か所にまとめる
 
 <div class="box">
 
-**custom instance とは：** `Axios.create()` で作った、**BASE URL などを設定済みのアプリ専用の axios** のこと。Orvalの生成コードにこれを使わせる
+**custom instance とは：** **共通設定・共通処理を入れたインスタンス** を作り、生成コードに使わせる仕組み
+インスタンス＝リクエストを送るためのオブジェクト（`axios.get` の `axios` もその1つ）
 
 </div>
 
-Axios 版の生成コードは **共有の `axios` をそのまま** 使っていた
+生成コードは **何も設定されていないインスタンス**（`axios`）に、パスだけ渡して送っている
 
 ```typescript
-return axios.get(`/todos/${todoId}`, options);   // BASE URL は？ トークンは？
+return axios.get(`/todos/${todoId}`, options);
 ```
 
-**実務で必ず出てくる要望**
+**このままだと…**
 
-- 環境ごとに **バックエンドのURL（BASE URL）** を切り替えたい（ローカル / 検証 / 本番）
-- 全リクエストに **認証トークン** を付けたい
-- 401（認証切れ）なら **ログイン画面へ戻す** など、**全APIで共通のエラー処理** をしたい
+- **送り先がずれる**：画面と同じサーバー（`localhost:5173`）に送られ、APIに届かない
+- **トークンが付かない**：サーバーから 401（認証エラー）が返る
+- **エラー処理がバラバラ**：「401ならログイン画面へ」を画面ごとに書くことになる
 
-→ 生成コードは手で直せないので、**custom instance を Orval に使わせて** 1か所で設定する
+**解決策：** `Axios.create({ 設定 })` で **設定済みのインスタンスを新しく作る**
+→ 使い方は `axios` と同じ（`.get()` / `.post()`）。送るたびに設定が自動で使われる
+→ 生成コードは手で直せないので、**Orval の設定でこれを使わせる**（次のページ）
 
 ---
 
@@ -1276,7 +1279,7 @@ export default defineConfig({
 // src/api/mutator/custom-instance.ts
 import Axios, { type AxiosRequestConfig, type AxiosError } from 'axios';
 
-// アプリ専用の axios インスタンスを作る
+// 設定済みのインスタンスを新しく作る
 export const AXIOS_INSTANCE = Axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,  // 環境変数から読む
 });
